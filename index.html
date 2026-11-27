@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +10,7 @@
     :root {
       --bg: #0b0f14;
       --surface: #131922;
+      --surface2: #18212d;
       --border: #253040;
       --text: #eef2f6;
       --muted: #8b9bb0;
@@ -19,34 +20,37 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at top right, #13253b 0%, var(--bg) 48%);
+      background: radial-gradient(circle at top right, #13253b 0%, var(--bg) 46%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       line-height: 1.6;
       min-height: 100vh;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
     header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 0; border-bottom: 1px solid var(--border);
+      padding: 18px 0; border-bottom: 1px solid var(--border); gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 19px; }
     .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+    nav { display: flex; align-items: center; gap: 16px; font-size: 14px; flex-wrap: wrap; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a:hover { color: var(--text); }
-    .lang-btn {
+    .lang-select {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 5px 12px; font-size: 12px; cursor: pointer;
+      border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; outline: none;
     }
-    .hero { text-align: center; padding: 72px 0 48px; }
+    .lang-select:hover, .lang-select:focus { border-color: var(--blue); }
+
+    .hero { text-align: center; padding: 62px 0 38px; }
     .pill {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
       background: rgba(0, 186, 124, 0.14); border: 1px solid rgba(0, 186, 124, 0.4);
-      color: #34d399; font-size: 13px; font-weight: 700; margin-bottom: 18px;
+      color: #34d399; font-size: 13px; font-weight: 700; margin-bottom: 16px;
     }
-    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .hero p { max-width: 660px; margin: 0 auto 30px; color: var(--muted); font-size: 17px; }
+    h1 { font-size: clamp(30px, 4.8vw, 46px); line-height: 1.16; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .hero p { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 16.5px; }
     .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -57,16 +61,70 @@
     .btn-primary:hover { background: var(--orange); transform: translateY(-1px); }
     .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { border-color: var(--blue); }
+
+    .sec-head { text-align: center; margin: 54px 0 26px; }
+    .sec-head h2 { font-size: 26px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px; margin: 36px 0 64px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 18px; margin-bottom: 56px;
     }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 22px;
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
     }
-    .card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
-    .card p { font-size: 14px; color: var(--muted); }
+    .card:hover { border-color: #36506e; transform: translateY(-2px); }
+    .card-visual {
+      height: 152px; background: linear-gradient(145deg, #101722, #152130);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .card-visual svg { width: 100%; height: 100%; max-width: 280px; }
+    .card-body { padding: 18px 20px 22px; }
+    .card-body h3 { font-size: 16px; margin-bottom: 6px; color: #fff; }
+    .card-body p { font-size: 13.5px; color: var(--muted); }
+
+    .showcase {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; margin-bottom: 64px;
+      display: grid; grid-template-columns: 1fr 380px; gap: 32px; align-items: center;
+    }
+    @media (max-width: 860px) {
+      .showcase { grid-template-columns: 1fr; text-align: center; }
+    }
+    .showcase-copy h2 { font-size: 24px; margin-bottom: 10px; }
+    .showcase-copy p { color: var(--muted); font-size: 14.5px; margin-bottom: 18px; }
+    .lang-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    @media (max-width: 860px) { .lang-pills { justify-content: center; } }
+    .lang-pill {
+      background: var(--surface2); color: #c7d4e4; border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .lang-pill:hover { border-color: var(--blue); color: #fff; }
+    .lang-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .showcase-points { list-style: none; display: flex; flex-direction: column; gap: 8px; text-align: start; }
+    .showcase-points li { font-size: 13.5px; color: #cfd8e3; display: flex; gap: 8px; }
+    .showcase-points li span { color: var(--green); font-weight: 800; }
+
+    .shot-frame {
+      background: #090c10; border: 1px solid #2b384a; border-radius: 14px;
+      padding: 8px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      position: relative; cursor: zoom-in;
+    }
+    .shot-frame img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .shot-caption { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      display: none; align-items: center; justify-content: center; z-index: 9999; padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 92vh; max-width: 92vw; border-radius: 12px; border: 1px solid var(--border); }
+
     footer {
       border-top: 1px solid var(--border); padding: 28px 0 42px;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
@@ -85,45 +143,189 @@
       </a>
       <nav>
         <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#screenshots" data-i18n="navScreens">Screenshots</a>
         <a href="/privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
-        <button id="langToggle" class="lang-btn">中文 / EN</button>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="zh">中文</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ar">AR</option>
+          <option value="ru">RU</option>
+          <option value="ja">日本語</option>
+        </select>
       </nav>
     </header>
 
     <section class="hero">
       <div class="pill" data-i18n="badge">100% Free Forever · No Paywalls · No Ads</div>
       <h1 data-i18n="headline">Save HD Videos & Bundle Original Images on X in One Click</h1>
-      <p data-i18n="subhead">ClipPacker runs 100% locally in Microsoft Edge and Google Chrome. Auto-detect multi-resolution MP4 videos and original photos, download directly from floating media buttons, or bundle all images into a single ZIP.</p>
+      <p data-i18n="subhead"></p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#install" data-i18n="btnEdge">Add to Microsoft Edge</a>
         <a class="btn btn-secondary" href="#install" data-i18n="btnChrome">Add to Google Chrome</a>
       </div>
     </section>
 
-    <section id="features" class="grid">
+    <div class="sec-head" id="features">
+      <h2 data-i18n="featHeading"></h2>
+      <p data-i18n="featSub"></p>
+    </div>
+
+    <section class="grid">
       <div class="card">
-        <h3 data-i18n="f1Title">On-Media Floating Button</h3>
-        <p data-i18n="f1Desc">Adds a crisp quick-download button to the top-right corner of every photo and video on x.com for instant saving.</p>
+        <div class="card-visual">
+          <svg viewBox="0 0 280 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="10" width="248" height="110" rx="12" fill="#0f1419" stroke="#2f3b4c" stroke-width="1.5"/>
+            <rect x="28" y="22" width="224" height="86" rx="8" fill="#182636"/>
+            <circle cx="88" cy="56" r="14" fill="#233a54"/>
+            <path d="M40 98L82 64L114 86L154 52L240 98H40Z" fill="#1f344d"/>
+            <rect x="176" y="30" width="66" height="24" rx="12" fill="#1d9bf0"/>
+            <path d="M192 37V45M192 45L189 42M192 45L195 42M188 47H196" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="204" y="46" fill="#fff" font-size="10.5" font-weight="700" font-family="sans-serif">Save</text>
+            <circle cx="238" cy="56" r="14" fill="#ff7a00" fill-opacity="0.22"/>
+            <path d="M235 51L245 59L239 60L237 65L235 51Z" fill="#ff7a00"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="f1Title"></h3>
+          <p data-i18n="f1Desc"></p>
+        </div>
       </div>
+
       <div class="card">
-        <h3 data-i18n="f2Title">One-Click Image ZIP</h3>
-        <p data-i18n="f2Desc">Upgrades tweet photos to full original resolution (name=orig) and bundles hundreds of selected images into one ZIP locally.</p>
+        <div class="card-visual">
+          <svg viewBox="0 0 280 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="24" width="46" height="36" rx="6" fill="#1b2b3e" stroke="#2f4866"/>
+            <rect x="24" y="42" width="46" height="36" rx="6" fill="#1e344d" stroke="#395b80"/>
+            <rect x="32" y="60" width="46" height="36" rx="6" fill="#223e5e" stroke="#1d9bf0"/>
+            <text x="43" y="82" fill="#9bd4ff" font-size="10" font-weight="700" font-family="sans-serif">JPG</text>
+            <path d="M92 65H142M142 65L134 57M142 65L134 73" stroke="#00ba7c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="158" y="24" width="102" height="82" rx="12" fill="#112622" stroke="#00ba7c" stroke-width="1.8"/>
+            <rect x="184" y="40" width="50" height="24" rx="6" fill="#00ba7c"/>
+            <text x="197" y="56" fill="#081b16" font-size="12" font-weight="800" font-family="sans-serif">ZIP</text>
+            <text x="172" y="88" fill="#a7f3d0" font-size="10.5" font-weight="600" font-family="sans-serif">47 Orig → 1 File</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="f2Title"></h3>
+          <p data-i18n="f2Desc"></p>
+        </div>
       </div>
+
       <div class="card">
-        <h3 data-i18n="f3Title">Multi-Resolution Videos</h3>
-        <p data-i18n="f3Desc">Deduplicates each video automatically, picks the highest-bitrate MP4 by default, and lets you switch resolutions freely.</p>
+        <div class="card-visual">
+          <svg viewBox="0 0 280 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="16" width="244" height="98" rx="12" fill="#0f1419" stroke="#2f3b4c" stroke-width="1.5"/>
+            <rect x="30" y="34" width="64" height="48" rx="8" fill="#1c2733"/>
+            <polygon points="56,48 56,68 72,58" fill="#1d9bf0"/>
+            <rect x="108" y="28" width="140" height="24" rx="6" fill="#182c42" stroke="#1d9bf0"/>
+            <text x="118" y="44" fill="#53b8ff" font-size="11" font-weight="700" font-family="sans-serif">1920x1080 (HD) ▾</text>
+            <rect x="108" y="56" width="140" height="22" rx="5" fill="#161f29" stroke="#2b3746"/>
+            <text x="118" y="71" fill="#9fb0c4" font-size="10.5" font-family="sans-serif">1280x720 (MP4)</text>
+            <rect x="108" y="82" width="140" height="22" rx="5" fill="#161f29" stroke="#2b3746"/>
+            <text x="118" y="97" fill="#7c8ea3" font-size="10.5" font-family="sans-serif">720x720 (MP4)</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="f3Title"></h3>
+          <p data-i18n="f3Desc"></p>
+        </div>
       </div>
+
       <div class="card">
-        <h3 data-i18n="f4Title">Smart Docked Side Panel</h3>
-        <p data-i18n="f4Desc">Opens automatically on wide screens, collapses neatly with a live count badge on narrow screens, and updates as you scroll.</p>
+        <div class="card-visual">
+          <svg viewBox="0 0 280 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="12" width="248" height="106" rx="10" fill="#0f1419" stroke="#2f3b4c" stroke-width="1.5"/>
+            <rect x="28" y="26" width="128" height="14" rx="4" fill="#1d2733"/>
+            <rect x="28" y="48" width="128" height="54" rx="8" fill="#16202b"/>
+            <rect x="172" y="12" width="92" height="106" rx="8" fill="#161d26" stroke="#1d9bf0" stroke-width="1.6"/>
+            <rect x="182" y="24" width="72" height="12" rx="4" fill="#1d9bf0"/>
+            <rect x="182" y="44" width="72" height="18" rx="4" fill="#222e3d"/>
+            <rect x="182" y="68" width="72" height="18" rx="4" fill="#222e3d"/>
+            <rect x="182" y="92" width="72" height="16" rx="4" fill="#222e3d"/>
+            <rect x="150" y="48" width="22" height="34" rx="6" fill="#1d9bf0"/>
+            <text x="155" y="69" fill="#fff" font-size="10" font-weight="800" font-family="sans-serif">70</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="f4Title"></h3>
+          <p data-i18n="f4Desc"></p>
+        </div>
       </div>
+
       <div class="card">
-        <h3 data-i18n="f5Title">8 Languages Built-In</h3>
-        <p data-i18n="f5Desc">Automatically matches your browser language across Chinese, English, Spanish, French, German, Arabic (RTL), Russian, and Japanese.</p>
+        <div class="card-visual">
+          <svg viewBox="0 0 280 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="22" y="22" width="52" height="28" rx="14" fill="#1d9bf0"/>
+            <text x="36" y="40" fill="#fff" font-size="11.5" font-weight="700" font-family="sans-serif">中文</text>
+            <rect x="84" y="22" width="52" height="28" rx="14" fill="#1e2b3a" stroke="#364c66"/>
+            <text x="101" y="40" fill="#e7e9ea" font-size="11.5" font-weight="700" font-family="sans-serif">EN</text>
+            <rect x="146" y="22" width="52" height="28" rx="14" fill="#1e2b3a" stroke="#364c66"/>
+            <text x="163" y="40" fill="#e7e9ea" font-size="11.5" font-weight="700" font-family="sans-serif">ES</text>
+            <rect x="208" y="22" width="52" height="28" rx="14" fill="#1e2b3a" stroke="#364c66"/>
+            <text x="225" y="40" fill="#e7e9ea" font-size="11.5" font-weight="700" font-family="sans-serif">FR</text>
+            <rect x="22" y="72" width="52" height="28" rx="14" fill="#1e2b3a" stroke="#364c66"/>
+            <text x="39" y="90" fill="#e7e9ea" font-size="11.5" font-weight="700" font-family="sans-serif">DE</text>
+            <rect x="84" y="72" width="52" height="28" rx="14" fill="#1e2b3a" stroke="#00ba7c"/>
+            <text x="96" y="90" fill="#34d399" font-size="11.5" font-weight="700" font-family="sans-serif">العربية</text>
+            <rect x="146" y="72" width="52" height="28" rx="14" fill="#1e2b3a" stroke="#364c66"/>
+            <text x="163" y="90" fill="#e7e9ea" font-size="11.5" font-weight="700" font-family="sans-serif">RU</text>
+            <rect x="208" y="72" width="52" height="28" rx="14" fill="#1e2b3a" stroke="#364c66"/>
+            <text x="217" y="90" fill="#e7e9ea" font-size="11.5" font-weight="700" font-family="sans-serif">日本語</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="f5Title"></h3>
+          <p data-i18n="f5Desc"></p>
+        </div>
       </div>
+
       <div class="card">
-        <h3 data-i18n="f6Title">100% Local & Private</h3>
-        <p data-i18n="f6Desc">Zero external servers, zero analytics, zero tracking. Every sniff, ZIP archive, and download stays strictly inside your browser.</p>
+        <div class="card-visual">
+          <svg viewBox="0 0 280 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M140 16L194 36V66C194 94 170 110 140 118C110 110 86 94 86 66V36L140 16Z" fill="#102721" stroke="#00ba7c" stroke-width="2"/>
+            <path d="M123 66L135 78L160 51" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="20" y="50" width="54" height="24" rx="12" fill="#1a2430" stroke="#2f3d4f"/>
+            <text x="29" y="66" fill="#9fb0c4" font-size="9.5" font-weight="700" font-family="sans-serif">0 Ads</text>
+            <rect x="206" y="50" width="58" height="24" rx="12" fill="#1a2430" stroke="#2f3d4f"/>
+            <text x="214" y="66" fill="#9fb0c4" font-size="9.5" font-weight="700" font-family="sans-serif">Local</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="f6Title"></h3>
+          <p data-i18n="f6Desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" id="screenshots">
+      <div class="showcase-copy">
+        <h2 data-i18n="shotTitle"></h2>
+        <p data-i18n="shotSub"></p>
+        <div class="lang-pills" id="shotPills">
+          <button class="lang-pill active" data-shot="zh">中文</button>
+          <button class="lang-pill" data-shot="en">EN</button>
+          <button class="lang-pill" data-shot="es">ES</button>
+          <button class="lang-pill" data-shot="fr">FR</button>
+          <button class="lang-pill" data-shot="de">DE</button>
+          <button class="lang-pill" data-shot="ar">AR</button>
+          <button class="lang-pill" data-shot="ru">RU</button>
+          <button class="lang-pill" data-shot="ja">日本語</button>
+        </div>
+        <ul class="showcase-points">
+          <li><span>✓</span> <div data-i18n="sp1"></div></li>
+          <li><span>✓</span> <div data-i18n="sp2"></div></li>
+          <li><span>✓</span> <div data-i18n="sp3"></div></li>
+          <li><span>✓</span> <div data-i18n="sp4"></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="shot-frame" id="shotFrame">
+          <img id="shotImg" src="/screenshots/zh.png" alt="ClipPacker Extension Screenshot" />
+        </div>
+        <p class="shot-caption" id="shotCaption"></p>
       </div>
     </section>
 
@@ -136,66 +338,69 @@
     </footer>
   </div>
 
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="/screenshots/zh.png" alt="Zoomed Screenshot" />
+  </div>
+
   <script>
-    const dict = {
-      en: {
-        navFeatures: "Features",
-        navPrivacy: "Privacy Policy",
-        navDisclaimer: "Disclaimer",
-        badge: "100% Free Forever · No Paywalls · No Ads",
-        headline: "Save HD Videos & Bundle Original Images on X in One Click",
-        subhead: "ClipPacker runs 100% locally in Microsoft Edge and Google Chrome. Auto-detect multi-resolution MP4 videos and original photos, download directly from floating media buttons, or bundle all images into a single ZIP.",
-        btnEdge: "Add to Microsoft Edge",
-        btnChrome: "Add to Google Chrome",
-        f1Title: "On-Media Floating Button",
-        f1Desc: "Adds a crisp quick-download button to the top-right corner of every photo and video on x.com for instant saving.",
-        f2Title: "One-Click Image ZIP",
-        f2Desc: "Upgrades tweet photos to full original resolution (name=orig) and bundles hundreds of selected images into one ZIP locally.",
-        f3Title: "Multi-Resolution Videos",
-        f3Desc: "Deduplicates each video automatically, picks the highest-bitrate MP4 by default, and lets you switch resolutions freely.",
-        f4Title: "Smart Docked Side Panel",
-        f4Desc: "Opens automatically on wide screens, collapses neatly with a live count badge on narrow screens, and updates as you scroll.",
-        f5Title: "8 Languages Built-In",
-        f5Desc: "Automatically matches your browser language across Chinese, English, Spanish, French, German, Arabic (RTL), Russian, and Japanese.",
-        f6Title: "100% Local & Private",
-        f6Desc: "Zero external servers, zero analytics, zero tracking. Every sniff, ZIP archive, and download stays strictly inside your browser."
-      },
-      zh: {
-        navFeatures: "核心功能",
-        navPrivacy: "隐私政策",
-        navDisclaimer: "免责声明",
-        badge: "100% 永久免费 · 无付费墙 · 无广告",
-        headline: "一键嗅探保存 X 高清视频与原图 ZIP 打包",
-        subhead: "ClipPacker 专为 Microsoft Edge 与 Google Chrome 打造，全程本地运行。自动识别多分辨率 MP4 视频与无损原图，支持媒体右上角直接下载或一键打包为单个 ZIP。",
-        btnEdge: "添加到 Microsoft Edge",
-        btnChrome: "添加到 Google Chrome",
-        f1Title: "媒体右上角浮动下载",
-        f1Desc: "在 x.com 每张推文图片和每个视频右上角自动附带快捷下载按钮，随手一点即可保存。",
-        f2Title: "原图一键打包 ZIP",
-        f2Desc: "自动升级为 name=orig 原始分辨率，支持本地并发拉取并将数百张图片打包为单个 ZIP 下载。",
-        f3Title: "视频多分辨率切换",
-        f3Desc: "同一视频自动去重合并，默认选中最高码率 MP4，同时支持下拉自由切换不同清晰度。",
-        f4Title: "智能右侧停靠面板",
-        f4Desc: "宽屏自动展开、窄屏贴边收起并显示实时数量角标，边刷推文边实时更新列表。",
-        f5Title: "原生支持 8 国语言",
-        f5Desc: "自动匹配中、英、西、法、德、阿（含 RTL）、俄、日 8 种浏览器语言，并支持随时切换。",
-        f6Title: "100% 本地运行与隐私保护",
-        f6Desc: "无任何外部服务器、无广告、无数据追踪，所有嗅探、打包与下载均在本地浏览器完成。"
-      }
-    };
-    let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
-    function render() {
-      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    const dict = {"zh": {"navFeatures": "核心功能", "navScreens": "实拍截图", "navPrivacy": "隐私政策", "navDisclaimer": "免责声明", "badge": "100% 永久免费 · 无付费墙 · 无广告", "headline": "一键嗅探保存 X 高清视频与原图 ZIP 打包", "subhead": "ClipPacker 专为 Microsoft Edge 与 Google Chrome 打造，全程本地运行。自动识别多分辨率 MP4 视频与无损原图，支持媒体右上角直接下载或一键打包为单个 ZIP。", "btnEdge": "添加到 Microsoft Edge", "btnChrome": "添加到 Google Chrome", "featHeading": "专为高效保存 X 媒体打造", "featSub": "直观了解 ClipPacker 在 x.com 页面中的核心交互方式", "f1Title": "媒体右上角浮动下载", "f1Desc": "在 x.com 每张推文图片和每个视频右上角自动附带蓝色快捷按钮（悬停亮橙），随手一点即可保存。", "f2Title": "原图一键打包 ZIP", "f2Desc": "自动升级为 name=orig 原始分辨率，支持本地并发拉取并将数百张图片打包为单个 ZIP 下载。", "f3Title": "视频多分辨率切换", "f3Desc": "同一视频自动去重合并，默认选中最高码率 MP4，同时支持下拉自由切换不同清晰度。", "f4Title": "智能右侧停靠面板", "f4Desc": "宽屏自动展开、窄屏贴边收起并显示实时数量角标，边刷推文边实时更新列表。", "f5Title": "原生支持 8 国语言", "f5Desc": "自动匹配中、英、西、法、德、阿（含 RTL）、俄、日 8 种浏览器语言，并支持随时切换。", "f6Title": "100% 本地运行与隐私保护", "f6Desc": "无任何外部服务器、无广告、无数据追踪，所有嗅探、打包与下载均在本地浏览器完成。", "shotTitle": "8 国语言真实界面预览", "shotSub": "点击下方语言标签即可切换查看 ClipPacker 真实扩展面板截图（阿拉伯语完整支持 RTL 右向左排版）。", "sp1": "实时统计全部 / 视频 / 图片数量，支持一键筛选", "sp2": "同一视频支持下拉切换不同分辨率（如 1280x720、720x720）", "sp3": "一键组合下载（所有图片自动打成 ZIP + 视频直链下载）", "sp4": "点击右侧截图可放大查看高清原图", "zoomHint": "点击放大查看", "shotLabel": "简体中文界面"}, "en": {"navFeatures": "Features", "navScreens": "Screenshots", "navPrivacy": "Privacy Policy", "navDisclaimer": "Disclaimer", "badge": "100% Free Forever · No Paywalls · No Ads", "headline": "Save HD Videos & Bundle Original Images on X in One Click", "subhead": "ClipPacker runs 100% locally in Microsoft Edge and Google Chrome. Auto-detect multi-resolution MP4 videos and original photos, download directly from floating media buttons, or bundle all images into a single ZIP.", "btnEdge": "Add to Microsoft Edge", "btnChrome": "Add to Google Chrome", "featHeading": "Built for Fast, Effortless Media Saving", "featSub": "Visual overview of how ClipPacker works directly inside x.com", "f1Title": "On-Media Floating Button", "f1Desc": "Adds a bright blue quick-download button (orange on hover) to the top-right corner of every photo and video on x.com.", "f2Title": "One-Click Image ZIP", "f2Desc": "Upgrades tweet photos to full original resolution (name=orig) and bundles hundreds of selected images into one ZIP locally.", "f3Title": "Multi-Resolution Videos", "f3Desc": "Deduplicates each video automatically, picks the highest-bitrate MP4 by default, and lets you switch resolutions freely.", "f4Title": "Smart Docked Side Panel", "f4Desc": "Opens automatically on wide screens, collapses neatly with a live count badge on narrow screens, and updates as you scroll.", "f5Title": "8 Languages Built-In", "f5Desc": "Automatically matches your browser language across Chinese, English, Spanish, French, German, Arabic (with RTL), Russian, and Japanese.", "f6Title": "100% Local & Private", "f6Desc": "Zero external servers, zero analytics, zero tracking. Every sniff, ZIP archive, and download stays strictly inside your browser.", "shotTitle": "Real Interface Preview in 8 Languages", "shotSub": "Click any language below to preview the real ClipPacker side panel—including full right-to-left (RTL) layout for Arabic.", "sp1": "Live media counter for All, Videos, and Images", "sp2": "Per-video resolution selector (e.g., 1280x720, 720x720)", "sp3": "One-click combined download (Images ZIP + Videos)", "sp4": "Click screenshot on the right to view full size", "zoomHint": "Click to zoom", "shotLabel": "English UI"}, "es": {"navFeatures": "Funciones", "navScreens": "Capturas", "navPrivacy": "Privacidad", "navDisclaimer": "Aviso legal", "badge": "100% Gratis siempre · Sin muros de pago · Sin anuncios", "headline": "Guarda videos HD y empaqueta imágenes originales de X en un clic", "subhead": "ClipPacker funciona 100% en local en Microsoft Edge y Google Chrome. Detecta videos MP4 en varias resoluciones y fotos originales, descarga desde botones flotantes o agrupa todas las fotos en un ZIP.", "btnEdge": "Añadir a Microsoft Edge", "btnChrome": "Añadir a Google Chrome", "featHeading": "Diseñado para guardar medios sin esfuerzo", "featSub": "Vista visual de cómo funciona ClipPacker dentro de x.com", "f1Title": "Botón flotante sobre cada medio", "f1Desc": "Añade un botón azul de descarga rápida (naranja al pasar el ratón) en la esquina superior derecha de cada foto y video.", "f2Title": "Imágenes en ZIP en un clic", "f2Desc": "Convierte las fotos a resolución original (name=orig) y empaqueta cientos de imágenes en un solo archivo ZIP local.", "f3Title": "Videos en varias resoluciones", "f3Desc": "Agrupa cada video sin duplicados, selecciona la máxima calidad por defecto y permite cambiar la resolución al instante.", "f4Title": "Panel lateral inteligente", "f4Desc": "Se abre automáticamente en pantallas anchas y se pliega con contador en vivo en pantallas estrechas.", "f5Title": "8 idiomas integrados", "f5Desc": "Se adapta automáticamente al idioma del navegador: chino, inglés, español, francés, alemán, árabe (RTL), ruso y japonés.", "f6Title": "100% local y privado", "f6Desc": "Sin servidores externos, sin anuncios y sin rastreo. Todo ocurre únicamente dentro de tu navegador.", "shotTitle": "Vista real de la interfaz en 8 idiomas", "shotSub": "Haz clic en cualquier idioma para ver el panel real de ClipPacker, incluido el diseño RTL completo para árabe.", "sp1": "Contador en vivo de Todo, Videos y Fotos", "sp2": "Selector de resolución por video (1280x720, 720x720)", "sp3": "Descarga combinada en un clic (ZIP de fotos + videos)", "sp4": "Haz clic en la captura para ampliarla", "zoomHint": "Clic para ampliar", "shotLabel": "Interfaz en Español"}, "fr": {"navFeatures": "Fonctions", "navScreens": "Captures", "navPrivacy": "Confidentialité", "navDisclaimer": "Mentions", "badge": "100% Gratuit à vie · Sans abonnement · Sans pub", "headline": "Téléchargez les vidéos HD et images originales de X en un clic", "subhead": "ClipPacker fonctionne 100% en local sur Microsoft Edge et Google Chrome. Détectez les vidéos MP4 multi-résolutions et photos originales, puis téléchargez en ZIP en un clic.", "btnEdge": "Ajouter à Microsoft Edge", "btnChrome": "Ajouter à Google Chrome", "featHeading": "Conçu pour sauvegarder vos médias rapidement", "featSub": "Aperçu visuel du fonctionnement de ClipPacker sur x.com", "f1Title": "Bouton flottant sur chaque média", "f1Desc": "Ajoute un bouton bleu rapide (orange au survol) en haut à droite de chaque photo et vidéo sur x.com.", "f2Title": "Archive ZIP d'images en un clic", "f2Desc": "Passe les photos en qualité originale (name=orig) et regroupe des centaines d'images dans un seul ZIP local.", "f3Title": "Vidéos multi-résolutions", "f3Desc": "Fusionne automatiquement chaque vidéo, choisit la meilleure qualité MP4 par défaut et permet de changer de résolution.", "f4Title": "Panneau latéral intelligent", "f4Desc": "S'ouvre sur grand écran, se replie proprement avec un compteur en direct sur petit écran et se met à jour en défilant.", "f5Title": "8 langues intégrées", "f5Desc": "S'adapte automatiquement à la langue du navigateur : chinois, anglais, espagnol, français, allemand, arabe (RTL), russe et japonais.", "f6Title": "100% local et privé", "f6Desc": "Aucun serveur externe, aucune publicité, aucun suivi. Tout reste strictement dans votre navigateur.", "shotTitle": "Aperçu réel de l'interface en 8 langues", "shotSub": "Cliquez sur une langue pour voir la capture réelle du panneau ClipPacker, y compris le mode RTL pour l'arabe.", "sp1": "Compteur en direct pour Tout, Vidéos et Images", "sp2": "Sélecteur de résolution par vidéo (1280x720, 720x720)", "sp3": "Téléchargement combiné en un clic (Images ZIP + Vidéos)", "sp4": "Cliquez sur la capture pour l'agrandir", "zoomHint": "Cliquer pour agrandir", "shotLabel": "Interface en Français"}, "de": {"navFeatures": "Funktionen", "navScreens": "Vorschau", "navPrivacy": "Datenschutz", "navDisclaimer": "Hinweis", "badge": "100% Dauerhaft kostenlos · Keine Paywall · Keine Werbung", "headline": "HD-Videos & Originalbilder auf X mit einem Klick speichern", "subhead": "ClipPacker läuft 100% lokal in Microsoft Edge und Google Chrome. Erkennt MP4-Videos in mehreren Auflösungen sowie Originalbilder und bündelt alle Fotos in eine ZIP-Datei.", "btnEdge": "Zu Microsoft Edge hinzufügen", "btnChrome": "Zu Google Chrome hinzufügen", "featHeading": "Für schnelles, müheloses Medienspeichern", "featSub": "Visuelle Übersicht der wichtigsten Funktionen direkt auf x.com", "f1Title": "Schwebender Download-Button", "f1Desc": "Zeigt oben rechts auf jedem Foto und Video auf x.com einen blauen Schnell-Button (orange beim Überfahren).", "f2Title": "Ein-Klick-Bilder-ZIP", "f2Desc": "Lädt Bilder in voller Originalauflösung (name=orig) und packt hunderte ausgewählte Bilder lokal in eine ZIP-Datei.", "f3Title": "Mehrere Videoauflösungen", "f3Desc": "Führt jedes Video ohne Duplikate zusammen, wählt standardmäßig die höchste Bitrate und erlaubt freie Auflösungswahl.", "f4Title": "Intelligentes Seitenpanel", "f4Desc": "Öffnet sich auf breiten Bildschirmen automatisch und klappt auf schmalen Bildschirmen mit Live-Zähler ein.", "f5Title": "8 Sprachen integriert", "f5Desc": "Passt sich automatisch der Browsersprache an: Chinesisch, Englisch, Spanisch, Französisch, Deutsch, Arabisch (RTL), Russisch und Japanisch.", "f6Title": "100% lokal & privat", "f6Desc": "Keine externen Server, keine Werbung, kein Tracking. Alles passiert ausschließlich in deinem Browser.", "shotTitle": "Echte Oberflächen-Vorschau in 8 Sprachen", "shotSub": "Klicke auf eine Sprache, um das echte ClipPacker-Panel inklusive RTL-Layout für Arabisch anzusehen.", "sp1": "Live-Zähler für Alle, Videos und Bilder", "sp2": "Auflösungsauswahl pro Video (z. B. 1280x720, 720x720)", "sp3": "Kombinierter Ein-Klick-Download (Bilder-ZIP + Videos)", "sp4": "Klicke auf den Screenshot zum Vergrößern", "zoomHint": "Zum Vergrößern klicken", "shotLabel": "Deutsche Oberfläche"}, "ar": {"navFeatures": "الميزات", "navScreens": "لقطات الشاشة", "navPrivacy": "سياسة الخصوصية", "navDisclaimer": "إخلاء المسؤولية", "badge": "مجاني 100% للأبد · بلا اشتراكات · بلا إعلانات", "headline": "حفظ فيديوهات HD وتجميع الصور الأصلية من X بنقرة واحدة", "subhead": "يعمل ClipPacker محلياً 100% داخل Microsoft Edge وGoogle Chrome. يكتشف الفيديوهات بدقات متعددة والصور الأصلية تلقائياً مع زر تنزيل عائم وتجميع ZIP بنقرة واحدة.", "btnEdge": "إضافة إلى Microsoft Edge", "btnChrome": "إضافة إلى Google Chrome", "featHeading": "مصمم لحفظ وسائط X بسرعة وسهولة", "featSub": "نظرة مرئية على كيفية عمل ClipPacker مباشرة داخل x.com", "f1Title": "زر تنزيل عائم على كل وسيط", "f1Desc": "يضيف زر تنزيل أزرق سريعاً (برتقالي عند التمرير) في الزاوية العليا لكل صورة وفيديو على x.com.", "f2Title": "ضغط الصور في ملف ZIP بنقرة واحدة", "f2Desc": "يرقّي الصور إلى الدقة الأصلية (name=orig) ويجمع مئات الصور المحددة في ملف ZIP واحد محلياً.", "f3Title": "دقات متعددة للفيديو", "f3Desc": "يدمج كل فيديو دون تكرار، ويختار أعلى جودة MP4 افتراضياً مع إمكانية التبديل بين الدقات.", "f4Title": "لوحة جانبية ذكية", "f4Desc": "تفتح تلقائياً على الشاشات العريضة وتنطوي بأناقة مع عداد مباشر على الشاشات الضيقة.", "f5Title": "يدعم 8 لغات مدمجة", "f5Desc": "يتطابق تلقائياً مع لغة المتصفح: الصينية والإنجليزية والإسبانية والفرنسية والألمانية والعربية (RTL) والروسية واليابانية.", "f6Title": "محلي 100% ويحافظ على الخصوصية", "f6Desc": "لا خوادم خارجية، لا إعلانات، ولا تتبع. كل عمليات الفحص والضغط والتنزيل تتم داخل متصفحك فقط.", "shotTitle": "معاينة حقيقية للواجهة بـ 8 لغات", "shotSub": "اضغط على أي لغة أدناه لمشاهدة لقطة حقيقية للوحة ClipPacker بما في ذلك تخطيط RTL الكامل للعربية.", "sp1": "عداد مباشر للكل والفيديوهات والصور", "sp2": "قائمة لاختيار دقة كل فيديو (مثل 1280x720 و720x720)", "sp3": "تنزيل مدمج بنقرة واحدة (صور ZIP + فيديوهات)", "sp4": "اضغط على الصورة لتكبيرها بالحجم الكامل", "zoomHint": "اضغط للتكبير", "shotLabel": "الواجهة العربية (RTL)"}, "ru": {"navFeatures": "Функции", "navScreens": "Скриншоты", "navPrivacy": "Конфиденциальность", "navDisclaimer": "Отказ от ответственности", "badge": "100% Бесплатно навсегда · Без подписок · Без рекламы", "headline": "Сохраняйте HD-видео и архивируйте фото с X в один клик", "subhead": "ClipPacker работает 100% локально в Microsoft Edge и Google Chrome. Автоматически находит MP4-видео разных разрешений и оригинальные фото с загрузкой в один ZIP.", "btnEdge": "Добавить в Microsoft Edge", "btnChrome": "Добавить в Google Chrome", "featHeading": "Создан для быстрого сохранения медиа с X", "featSub": "Наглядный обзор работы ClipPacker прямо на странице x.com", "f1Title": "Плавающая кнопка на каждом медиа", "f1Desc": "Добавляет синюю кнопку быстрой загрузки (оранжевую при наведении) в правом верхнем углу каждого фото и видео.", "f2Title": "ZIP-архив из фото в один клик", "f2Desc": "Переводит фото в оригинальное качество (name=orig) и локально собирает сотни изображений в один ZIP.", "f3Title": "Выбор разрешения видео", "f3Desc": "Убирает дубликаты, выбирает максимальный битрейт MP4 по умолчанию и позволяет менять качество в списке.", "f4Title": "Умная боковая панель", "f4Desc": "Автоматически открывается на широких экранах и аккуратно сворачивается со счётчиком на узких.", "f5Title": "8 языков из коробки", "f5Desc": "Автоматически подстраивается под язык браузера: китайский, английский, испанский, французский, немецкий, арабский (RTL), русский и японский.", "f6Title": "100% локально и приватно", "f6Desc": "Никаких внешних серверов, рекламы и трекеров. Всё выполняется исключительно в вашем браузере.", "shotTitle": "Реальный интерфейс на 8 языках", "shotSub": "Нажмите на любой язык ниже, чтобы увидеть реальный скриншот панели ClipPacker, включая RTL для арабского.", "sp1": "Счётчик в реальном времени для Всех, Видео и Фото", "sp2": "Выбор разрешения для каждого видео (1280x720, 720x720)", "sp3": "Комбинированная загрузка в один клик (ZIP фото + видео)", "sp4": "Нажмите на скриншот справа для увеличения", "zoomHint": "Нажмите для увеличения", "shotLabel": "Русский интерфейс"}, "ja": {"navFeatures": "主な機能", "navScreens": "スクリーンショット", "navPrivacy": "プライバシーポリシー", "navDisclaimer": "免責事項", "badge": "完全無料・回数無制限 · 課金なし · 広告なし", "headline": "X の高画質動画とオリジナル画像をワンクリックでZIP保存", "subhead": "ClipPacker は Microsoft Edge / Google Chrome 向けの完全ローカル拡張機能です。複数解像度の MP4 動画と原画を自動検出し、角ボタンや右パネルからまとめて保存できます。", "btnEdge": "Microsoft Edge に追加", "btnChrome": "Google Chrome に追加", "featHeading": "X のメディア保存を驚くほど手軽に", "featSub": "x.com 上での ClipPacker の動作をひと目で確認", "f1Title": "メディア右上のフローティングボタン", "f1Desc": "x.com 上のすべての画像・動画の右上に青い保存ボタン（ホバーでオレンジ）を表示し、ワンクリックで保存。", "f2Title": "オリジナル画像をまとめて ZIP 保存", "f2Desc": "画像をオリジナル解像度（name=orig）に自動変換し、選択した大量の画像をローカルで1つの ZIP にまとめます。", "f3Title": "動画の複数解像度切り替え", "f3Desc": "同一動画の重複を自動統合。デフォルトで最高画質 MP4 を選択し、プルダウンで別解像度にも切替可能。", "f4Title": "スマート右サイドパネル", "f4Desc": "広い画面では自動表示、狭い画面では件数バッジ付きで自動収納。スクロールに合わせてリアルタイム更新。", "f5Title": "8言語にネイティブ対応", "f5Desc": "中国語・英語・スペイン語・フランス語・ドイツ語・アラビア語（RTL対応）・ロシア語・日本語を自動認識。", "f6Title": "100% ローカル処理＆プライバシー保護", "f6Desc": "外部サーバー通信なし・広告なし・追跡なし。検出から ZIP 作成まですべてブラウザ内で完結します。", "shotTitle": "8言語のリアル画面プレビュー", "shotSub": "下の言語タブをクリックすると、アラビア語の RTL レイアウトを含む実際のパネル画面を確認できます。", "sp1": "すべて / 動画 / 画像の件数をリアルタイム集計", "sp2": "動画ごとに解像度を選択可能（1280x720 / 720x720 など）", "sp3": "ワンクリック一括保存（画像 ZIP ＋ 動画直リンク）", "sp4": "右のスクリーンショットをクリックして拡大表示", "zoomHint": "クリックで拡大", "shotLabel": "日本語インターフェース"}};
+
+    function detectInitialLang() {
+      const raw = (navigator.language || "").toLowerCase();
+      if (raw.startsWith("zh")) return "zh";
+      const prefix = raw.split("-")[0];
+      return dict[prefix] ? prefix : "zh";
+    }
+
+    let pageLang = detectInitialLang();
+    let activeShot = pageLang;
+
+    const langSelect = document.getElementById("langSelect");
+    const shotImg = document.getElementById("shotImg");
+    const shotCaption = document.getElementById("shotCaption");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    function setShot(code) {
+      activeShot = code;
+      shotImg.src = `/screenshots/${code}.png`;
+      lightboxImg.src = `/screenshots/${code}.png`;
+      document.querySelectorAll(".lang-pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.shot === code);
+      });
+      shotCaption.textContent = `${dict[code].shotLabel} · ${dict[pageLang].zoomHint}`;
+    }
+
+    function renderPageLang() {
+      document.documentElement.lang = pageLang === "zh" ? "zh-CN" : pageLang;
+      document.documentElement.dir = pageLang === "ar" ? "rtl" : "ltr";
+      langSelect.value = pageLang;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
-        if (dict[lang][k]) el.textContent = dict[lang][k];
+        if (dict[pageLang] && dict[pageLang][k]) el.textContent = dict[pageLang][k];
       });
+      shotCaption.textContent = `${dict[activeShot].shotLabel} · ${dict[pageLang].zoomHint}`;
     }
-    document.getElementById("langToggle").addEventListener("click", () => {
-      lang = lang === "zh" ? "en" : "zh";
-      render();
+
+    langSelect.addEventListener("change", () => {
+      pageLang = langSelect.value;
+      renderPageLang();
+      setShot(pageLang);
     });
-    render();
+
+    document.querySelectorAll(".lang-pill").forEach((btn) => {
+      btn.addEventListener("click", () => setShot(btn.dataset.shot));
+    });
+
+    document.getElementById("shotFrame").addEventListener("click", () => {
+      lightbox.classList.add("open");
+    });
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    renderPageLang();
+    setShot(activeShot);
   </script>
 </body>
 </html>
