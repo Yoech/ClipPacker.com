@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipPacker — Free Media & ZIP Downloader for X</title>
+  <meta name="description" content="100% Free & Unlimited Chrome/Edge extension to auto-sniff HD videos (multi-resolution) and original images on x.com with one-click ZIP packaging." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #131922;
+      --border: #253040;
+      --text: #eef2f6;
+      --muted: #8b9bb0;
+      --blue: #1d9bf0;
+      --orange: #ff7a00;
+      --green: #00ba7c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #13253b 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 19px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+    .lang-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 12px; cursor: pointer;
+    }
+    .hero { text-align: center; padding: 72px 0 48px; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(0, 186, 124, 0.14); border: 1px solid rgba(0, 186, 124, 0.4);
+      color: #34d399; font-size: 13px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero p { max-width: 660px; margin: 0 auto 30px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-weight: 700; font-size: 15px;
+      text-decoration: none; transition: transform 0.15s, background 0.15s;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--orange); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--blue); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin: 36px 0 64px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 42px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="ClipPacker" />
+        <span>ClipPacker</span>
+      </a>
+      <nav>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="/privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+        <button id="langToggle" class="lang-btn">中文 / EN</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill" data-i18n="badge">100% Free Forever · No Paywalls · No Ads</div>
+      <h1 data-i18n="headline">Save HD Videos & Bundle Original Images on X in One Click</h1>
+      <p data-i18n="subhead">ClipPacker runs 100% locally in Microsoft Edge and Google Chrome. Auto-detect multi-resolution MP4 videos and original photos, download directly from floating media buttons, or bundle all images into a single ZIP.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install" data-i18n="btnEdge">Add to Microsoft Edge</a>
+        <a class="btn btn-secondary" href="#install" data-i18n="btnChrome">Add to Google Chrome</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3 data-i18n="f1Title">On-Media Floating Button</h3>
+        <p data-i18n="f1Desc">Adds a crisp quick-download button to the top-right corner of every photo and video on x.com for instant saving.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f2Title">One-Click Image ZIP</h3>
+        <p data-i18n="f2Desc">Upgrades tweet photos to full original resolution (name=orig) and bundles hundreds of selected images into one ZIP locally.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f3Title">Multi-Resolution Videos</h3>
+        <p data-i18n="f3Desc">Deduplicates each video automatically, picks the highest-bitrate MP4 by default, and lets you switch resolutions freely.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f4Title">Smart Docked Side Panel</h3>
+        <p data-i18n="f4Desc">Opens automatically on wide screens, collapses neatly with a live count badge on narrow screens, and updates as you scroll.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f5Title">8 Languages Built-In</h3>
+        <p data-i18n="f5Desc">Automatically matches your browser language across Chinese, English, Spanish, French, German, Arabic (RTL), Russian, and Japanese.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f6Title">100% Local & Private</h3>
+        <p data-i18n="f6Desc">Zero external servers, zero analytics, zero tracking. Every sniff, ZIP archive, and download stays strictly inside your browser.</p>
+      </div>
+    </section>
+
+    <footer id="install">
+      <span>© 2026 ClipPacker. Independent third-party tool, not affiliated with X Corp.</span>
+      <div style="display:flex;gap:16px;">
+        <a href="/privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+        <a href="/privacy.html#disclaimer" data-i18n="navDisclaimer">Disclaimer</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const dict = {
+      en: {
+        navFeatures: "Features",
+        navPrivacy: "Privacy Policy",
+        navDisclaimer: "Disclaimer",
+        badge: "100% Free Forever · No Paywalls · No Ads",
+        headline: "Save HD Videos & Bundle Original Images on X in One Click",
+        subhead: "ClipPacker runs 100% locally in Microsoft Edge and Google Chrome. Auto-detect multi-resolution MP4 videos and original photos, download directly from floating media buttons, or bundle all images into a single ZIP.",
+        btnEdge: "Add to Microsoft Edge",
+        btnChrome: "Add to Google Chrome",
+        f1Title: "On-Media Floating Button",
+        f1Desc: "Adds a crisp quick-download button to the top-right corner of every photo and video on x.com for instant saving.",
+        f2Title: "One-Click Image ZIP",
+        f2Desc: "Upgrades tweet photos to full original resolution (name=orig) and bundles hundreds of selected images into one ZIP locally.",
+        f3Title: "Multi-Resolution Videos",
+        f3Desc: "Deduplicates each video automatically, picks the highest-bitrate MP4 by default, and lets you switch resolutions freely.",
+        f4Title: "Smart Docked Side Panel",
+        f4Desc: "Opens automatically on wide screens, collapses neatly with a live count badge on narrow screens, and updates as you scroll.",
+        f5Title: "8 Languages Built-In",
+        f5Desc: "Automatically matches your browser language across Chinese, English, Spanish, French, German, Arabic (RTL), Russian, and Japanese.",
+        f6Title: "100% Local & Private",
+        f6Desc: "Zero external servers, zero analytics, zero tracking. Every sniff, ZIP archive, and download stays strictly inside your browser."
+      },
+      zh: {
+        navFeatures: "核心功能",
+        navPrivacy: "隐私政策",
+        navDisclaimer: "免责声明",
+        badge: "100% 永久免费 · 无付费墙 · 无广告",
+        headline: "一键嗅探保存 X 高清视频与原图 ZIP 打包",
+        subhead: "ClipPacker 专为 Microsoft Edge 与 Google Chrome 打造，全程本地运行。自动识别多分辨率 MP4 视频与无损原图，支持媒体右上角直接下载或一键打包为单个 ZIP。",
+        btnEdge: "添加到 Microsoft Edge",
+        btnChrome: "添加到 Google Chrome",
+        f1Title: "媒体右上角浮动下载",
+        f1Desc: "在 x.com 每张推文图片和每个视频右上角自动附带快捷下载按钮，随手一点即可保存。",
+        f2Title: "原图一键打包 ZIP",
+        f2Desc: "自动升级为 name=orig 原始分辨率，支持本地并发拉取并将数百张图片打包为单个 ZIP 下载。",
+        f3Title: "视频多分辨率切换",
+        f3Desc: "同一视频自动去重合并，默认选中最高码率 MP4，同时支持下拉自由切换不同清晰度。",
+        f4Title: "智能右侧停靠面板",
+        f4Desc: "宽屏自动展开、窄屏贴边收起并显示实时数量角标，边刷推文边实时更新列表。",
+        f5Title: "原生支持 8 国语言",
+        f5Desc: "自动匹配中、英、西、法、德、阿（含 RTL）、俄、日 8 种浏览器语言，并支持随时切换。",
+        f6Title: "100% 本地运行与隐私保护",
+        f6Desc: "无任何外部服务器、无广告、无数据追踪，所有嗅探、打包与下载均在本地浏览器完成。"
+      }
+    };
+    let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    function render() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[lang][k]) el.textContent = dict[lang][k];
+      });
+    }
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

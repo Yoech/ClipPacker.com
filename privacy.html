@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy & Disclaimer — ClipPacker</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <style>
+    :root { --bg: #0b0f14; --surface: #131922; --border: #253040; --text: #eef2f6; --muted: #9aa8ba; --blue: #1d9bf0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.75; padding: 36px 20px 64px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 26px; }
+    h2 { font-size: 18px; margin: 26px 0 10px; color: #fff; }
+    p, li { color: #cfd8e3; font-size: 14.5px; margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .divider { height: 1px; background: var(--border); margin: 32px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p style="margin-bottom:16px;"><a href="/">← Back to ClipPacker</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: November 27, 2026 · Website: https://clippacker.com</p>
+
+    <h2>1. Overview</h2>
+    <p>ClipPacker is a 100% free browser extension for Microsoft Edge and Google Chrome that helps users detect and download publicly loaded images and videos while browsing x.com and twitter.com. Your privacy is fundamental to how ClipPacker is built.</p>
+
+    <h2>2. No Personal Data Collection</h2>
+    <p>ClipPacker does <strong>not</strong> collect, store, sell, or transmit any personal information, browsing history, account credentials, cookies, or downloaded media to any external server or third party.</p>
+
+    <h2>3. 100% Local Processing</h2>
+    <ul>
+      <li><strong>Media Detection &amp; ZIP Packaging:</strong> All media URL inspection, resolution selection, and image ZIP archive creation happen exclusively inside your local browser.</li>
+      <li><strong>Local Storage:</strong> Your UI preferences (language selection, ZIP toggle, side panel collapse state) are stored locally in <code>chrome.storage.local</code>. Sniffed media URLs for an active tab are kept temporarily in <code>chrome.storage.session</code> memory and automatically cleared when the tab or browser closes.</li>
+    </ul>
+
+    <h2>4. Permissions Explained</h2>
+    <ul>
+      <li><code>webRequest</code> &amp; Host Permissions (<code>x.com</code>, <code>twitter.com</code>, <code>*.twimg.com</code>): Used strictly to detect publicly loaded video/image URLs on your active X/Twitter tab and fetch selected images locally when creating a ZIP archive.</li>
+      <li><code>downloads</code>: Used strictly to save files or ZIP archives to your local Downloads folder when you click Download.</li>
+      <li><code>tabs</code> &amp; <code>storage</code>: Used to isolate detected media per tab and remember your local UI preferences.</li>
+    </ul>
+
+    <h2 id="disclaimer">5. Disclaimer</h2>
+    <p>ClipPacker is an independent, free third-party tool and is not affiliated with, endorsed by, or officially connected to X Corp. (formerly Twitter). ClipPacker only assists users in saving media publicly loaded in their own browser session and is intended solely for personal backup, study, and archival purposes. Please respect copyright laws and X's Terms of Service. Users are solely responsible for how they use downloaded content.</p>
+
+    <div class="divider"></div>
+
+    <h1>隐私政策与免责声明（中文）</h1>
+    <p class="meta">生效日期：2026 年 11 月 27 日 · 官网：https://clippacker.com</p>
+    <p><strong>不收集任何数据：</strong>ClipPacker 是一款 100% 免费的本地浏览器扩展。本扩展不会收集、存储、出售或向任何外部服务器传输您的个人身份信息、账号密码、浏览历史或媒体文件。</p>
+    <p><strong>100% 本地处理：</strong>所有媒体链接识别、图片 ZIP 压缩打包与文件保存均完全在您的本地浏览器内执行。界面偏好（语言、ZIP 开关、侧边栏收起状态）仅保存在本地 <code>chrome.storage.local</code>；当前标签页嗅探到的媒体记录仅暂存于会话内存 <code>chrome.storage.session</code>，关闭标签页或浏览器后自动清除。</p>
+    <p><strong>免责声明：</strong>ClipPacker 为独立开发的免费第三方工具，与 X Corp.（原 Twitter）无任何关联或官方授权关系。本扩展仅用于保存用户浏览器中已公开加载的媒体内容，仅供个人学习、研究与备份使用。请遵守相关版权法律法规及 X 平台服务条款，因违规使用产生的一切责任由使用者自行承担。</p>
+  </main>
+</body>
+</html>
