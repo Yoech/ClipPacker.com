@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J8WCDXW"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1715614551538817"
+       crossorigin="anonymous"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog — ClipPacker Release History &amp; Updates</title>
+  <meta name="description" content="Track every release, feature improvement, compatibility fix, and performance update shipped in the ClipPacker extension for Microsoft Edge and Google Chrome." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="canonical" href="https://clippacker.com/changelog.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ClipPacker" />
+  <meta property="og:url" content="https://clippacker.com/changelog.html" />
+  <meta property="og:title" content="Changelog — ClipPacker Release History &amp; Updates" />
+  <meta property="og:description" content="Version history and release notes for ClipPacker Chrome & Edge extension." />
+  <meta property="og:image" content="https://clippacker.com/og-cover.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="ClipPacker Logo" />
+        <span>ClipPacker</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="/#features">Features</a>
+        <a href="/guide.html">Guide</a>
+        <a href="/blog/">Blog</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/changelog.html" class="active">Changelog</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="breadcrumb"><a href="/">Home</a> / Changelog</div>
+        <h1>Changelog &amp; Release Notes</h1>
+        <p class="lead">Every notable improvement, new language, stability fix, and X compatibility update shipped to ClipPacker on Microsoft Edge and Google Chrome.</p>
+      </section>
+
+      <div class="prose">
+        <article class="release-card">
+          <div class="release-head">
+            <span class="version-badge">v1.3.0 · Latest</span>
+            <span class="release-date">November 2026</span>
+          </div>
+          <h3>8-Language Localization, Full Arabic RTL &amp; Concurrent ZIP Speedup</h3>
+          <ul>
+            <li><strong>8 Native Languages:</strong> Added automatic browser language detection and instant switching across English, Simplified Chinese, Spanish, French, German, Arabic, Russian, and Japanese.</li>
+            <li><strong>Full RTL Support:</strong> Implemented native right-to-left layout mirroring for Arabic across the docked side panel, dropdowns, and media cards.</li>
+            <li><strong>Faster Local ZIP Archiving:</strong> Optimized concurrent image fetching from <code>pbs.twimg.com</code> and reduced memory overhead when bundling 100+ original-resolution images.</li>
+            <li><strong>Smart Panel Dock State:</strong> Improved responsive collapse behavior on narrow split-screen windows with a cleaner live media count badge.</li>
+          </ul>
+        </article>
+
+        <article class="release-card">
+          <div class="release-head">
+            <span class="version-badge">v1.2.0</span>
+            <span class="release-date">October 2026</span>
+          </div>
+          <h3>Multi-Resolution MP4 Deduplication &amp; Combined Batch Download</h3>
+          <ul>
+            <li><strong>Smart Video Deduplication:</strong> Grouped multiple MP4 bitrate streams belonging to the same tweet video into a single entry with a per-video resolution dropdown (e.g., <code>1920x1080</code>, <code>1280x720</code>, <code>720x720</code>).</li>
+            <li><strong>Highest Bitrate Default:</strong> Automatically preselects the highest available MP4 resolution while letting users downgrade when smaller files are needed.</li>
+            <li><strong>Combined Download Mode:</strong> Added one-click combined export—selected images are packed locally into one ZIP archive while selected videos download directly as MP4 files.</li>
+            <li><strong>Per-Tab Session Isolation:</strong> Migrated active tab media lists to <code>chrome.storage.session</code> so opening multiple X tabs never mixes detected media and memory clears automatically on tab close.</li>
+          </ul>
+        </article>
+
+        <article class="release-card">
+          <div class="release-head">
+            <span class="version-badge">v1.1.0</span>
+            <span class="release-date">September 2026</span>
+          </div>
+          <h3>On-Media Floating Quick-Save Buttons &amp; Original Quality Enforcement</h3>
+          <ul>
+            <li><strong>Floating Corner Buttons:</strong> Added a clean blue quick-download button (highlighting orange on hover) directly to the top-right corner of every photo and video on <code>x.com</code>.</li>
+            <li><strong>Automatic <code>name=orig</code> Upgrade:</strong> Enforced automatic URL rewriting for all <code>pbs.twimg.com</code> photos so both single downloads and ZIP archives always save full original resolution.</li>
+            <li><strong>Filter Tabs:</strong> Added instant <strong>All</strong>, <strong>Videos</strong>, and <strong>Images</strong> filter pills with real-time counts inside the side panel.</li>
+          </ul>
+        </article>
+
+        <article class="release-card">
+          <div class="release-head">
+            <span class="version-badge">v1.0.0</span>
+            <span class="release-date">August 2026</span>
+          </div>
+          <h3>Initial Public Release for Edge &amp; Chrome</h3>
+          <ul>
+            <li>Launched ClipPacker on Microsoft Edge Add-ons Store and Chrome Web Store as a 100% free, local-first Manifest V3 extension.</li>
+            <li>Built passive local media detection for <code>x.com</code> and <code>twitter.com</code> with zero external server dependencies and zero user tracking.</li>
+            <li>Introduced the docked right-hand media panel and client-side ZIP packaging for tweet images.</li>
+          </ul>
+        </article>
+
+        <section class="cta-banner">
+          <h2>Keep ClipPacker Up to Date</h2>
+          <p>Extensions installed from the official Edge and Chrome stores receive updates automatically in the background.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/bddhpoopemhemmnclgbkjjaeondfncnc" target="_blank" rel="noopener noreferrer">Microsoft Edge Store</a>
+            <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/pkiepbgbjkfogilhhbjdehcaipmefpkb" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/" style="margin-bottom:10px;">
+            <img src="/logo.png" alt="ClipPacker" />
+            <span>ClipPacker</span>
+          </a>
+          <p style="font-size:13.5px; color:var(--muted); max-width:300px;">100% free, local-first Chrome and Edge extension for saving HD videos and bundling original images on X (Twitter) into a single ZIP archive.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#screenshots">Screenshots</a></li>
+            <li><a href="/guide.html">User Guide</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="https://microsoftedge.microsoft.com/addons/detail/bddhpoopemhemmnclgbkjjaeondfncnc" target="_blank" rel="noopener noreferrer">Microsoft Edge Store</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/pkiepbgbjkfogilhhbjdehcaipmefpkb" target="_blank" rel="noopener noreferrer">Chrome Web Store</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/blog/">All Articles</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/blog/how-to-download-original-images-from-x.html">Original Images Guide</a></li>
+            <li><a href="/blog/x-video-resolution-and-mp4-guide.html">Video MP4 Guide</a></li>
+            <li><a href="/blog/browser-extension-vs-online-downloader-privacy.html">Extension vs. Web Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="/about.html">About ClipPacker</a></li>
+            <li><a href="/contact.html">Contact &amp; Support</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Use</a></li>
+            <li><a href="/privacy.html#disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ClipPacker. Independent third-party tool, not affiliated with X Corp.</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

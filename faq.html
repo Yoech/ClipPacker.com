@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J8WCDXW"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1715614551538817"
+       crossorigin="anonymous"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Frequently Asked Questions About ClipPacker</title>
+  <meta name="description" content="Answers to common questions about ClipPacker: free pricing, local privacy, browser permissions, original image quality (name=orig), multi-resolution MP4 videos, and ZIP downloads." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="canonical" href="https://clippacker.com/faq.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ClipPacker" />
+  <meta property="og:url" content="https://clippacker.com/faq.html" />
+  <meta property="og:title" content="FAQ — Frequently Asked Questions About ClipPacker" />
+  <meta property="og:description" content="Clear answers on ClipPacker's privacy architecture, permissions, ZIP packaging, video resolution selection, and troubleshooting." />
+  <meta property="og:image" content="https://clippacker.com/og-cover.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is ClipPacker completely free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. ClipPacker is 100% free with no download quotas, no locked HD resolutions, no account sign-in, and no ads inside the browser extension."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does ClipPacker collect my browsing history or X account credentials?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ClipPacker runs entirely inside your local browser with zero external backend servers. It never reads, stores, or transmits your password, cookies, browsing history, or downloaded media."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does ClipPacker download original-quality images from X?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "X displays compressed preview thumbnails in feeds using URL parameters such as name=small or name=medium. ClipPacker automatically rewrites image URLs on pbs.twimg.com to name=orig so you receive the highest-resolution original file uploaded to X."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does ClipPacker need webRequest and host permissions for x.com and twimg.com?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Those permissions are strictly required so the extension can detect publicly loaded MP4 video URLs on your active X tab and fetch selected images locally from pbs.twimg.com when assembling a ZIP archive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which browsers support ClipPacker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ClipPacker officially supports Microsoft Edge and Google Chrome, and also works on Chromium-based desktop browsers like Brave, Vivaldi, and Arc."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="/">
+        <img src="/logo.png" alt="ClipPacker Logo" />
+        <span>ClipPacker</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="/#features">Features</a>
+        <a href="/guide.html">Guide</a>
+        <a href="/blog/">Blog</a>
+        <a href="/faq.html" class="active">FAQ</a>
+        <a href="/changelog.html">Changelog</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="breadcrumb"><a href="/">Home</a> / FAQ</div>
+        <h1>Frequently Asked Questions</h1>
+        <p class="lead">Straightforward answers about how ClipPacker works, how it protects your privacy, what permissions it uses, and how to get the best video and image quality on X.</p>
+      </section>
+
+      <div class="prose">
+        <h2>General &amp; Pricing</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is ClipPacker completely free, or is there a paid Pro tier?</summary>
+            <div class="faq-answer">ClipPacker is 100% free forever. There is no paid Pro plan, no daily download cap, no watermark, and no locked HD resolutions. The browser extension itself contains zero advertisements; optional ads appear only on the informational website at <code>clippacker.com</code> to help cover domain and hosting costs.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which browsers and operating systems are supported?</summary>
+            <div class="faq-answer">ClipPacker works on Windows, macOS, and Linux in <strong>Microsoft Edge</strong> and <strong>Google Chrome</strong>. Because it is built on standard Chromium Manifest V3 APIs, it also runs smoothly on Chromium-based desktop browsers such as Brave, Vivaldi, Opera, and Arc.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need to create a ClipPacker account or log in to use it?</summary>
+            <div class="faq-answer">No. ClipPacker does not have user accounts or logins. Install it from the official store and it starts working immediately on <code>x.com</code> and <code>twitter.com</code>.</div>
+          </details>
+        </div>
+
+        <h2>Privacy, Security &amp; Permissions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does ClipPacker send my data or downloaded files to an external server?</summary>
+            <div class="faq-answer">Never. ClipPacker has no remote API server and no analytics SDK inside the extension. All media detection, resolution deduplication, and ZIP compression happen 100% locally in your browser's memory. See our <a href="/privacy.html">Privacy Policy</a> for complete details.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does the extension ask for permissions on x.com, twitter.com, and *.twimg.com?</summary>
+            <div class="faq-answer">
+              <p>Every permission maps directly to a core feature:</p>
+              <ul>
+                <li><code>x.com</code> &amp; <code>twitter.com</code>: Allows injecting the floating download buttons and the docked side panel onto X pages.</li>
+                <li><code>*.twimg.com</code> &amp; <code>webRequest</code>: Allows passively detecting MP4 video streams loaded by X's player and fetching original photos locally when building a ZIP archive.</li>
+                <li><code>downloads</code>: Saves individual files or the generated ZIP archive to your local Downloads folder when you click Download.</li>
+                <li><code>tabs</code> &amp; <code>storage</code>: Keeps detected media isolated per tab in temporary session storage and remembers your language and panel preferences locally.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens to the list of detected media when I close a tab?</summary>
+            <div class="faq-answer">Detected media URLs are stored strictly in temporary session memory (<code>chrome.storage.session</code>) keyed by tab ID. As soon as you close the tab or quit your browser, that session list is automatically discarded.</div>
+          </details>
+        </div>
+
+        <h2>Images &amp; ZIP Packaging</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How does ClipPacker guarantee original image quality?</summary>
+            <div class="faq-answer">When you browse X, the site serves downscaled preview thumbnails (such as <code>name=small</code> or <code>name=medium</code>) to speed up scrolling. ClipPacker automatically rewrites <code>pbs.twimg.com</code> image URLs to <code>name=orig</code> before downloading or zipping, ensuring you save the full-resolution original file stored by X.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How many images can I pack into a single ZIP file?</summary>
+            <div class="faq-answer">ClipPacker imposes no hard limit. Users regularly pack 50 to 200+ original images into a single ZIP archive in seconds. Because ZIP creation happens locally in browser memory, very large batches (e.g., 500+ high-resolution PNGs) depend on your computer's available RAM; for massive collections, saving in batches of 100–200 images is recommended.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I download both images and videos at the same time?</summary>
+            <div class="faq-answer">Yes. When both images and videos are selected in the side panel with ZIP mode enabled, ClipPacker bundles all selected images into a single ZIP file and downloads each selected MP4 video directly so you don't have to unpack giant video archives.</div>
+          </details>
+        </div>
+
+        <h2>Videos &amp; Resolutions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Why do I sometimes need to scroll past or play a video before it shows up?</summary>
+            <div class="faq-answer">To conserve bandwidth, X lazy-loads video streams only when a tweet enters the viewport or starts playback. As soon as X's player requests the stream, ClipPacker detects all associated MP4 variants, removes duplicates, and lists the video in the side panel with the highest bitrate preselected.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What format are downloaded videos saved in?</summary>
+            <div class="faq-answer">Videos are saved as standard <code>.mp4</code> files (H.264/AAC), which play natively across Windows, macOS, iOS, Android, VLC, Premiere Pro, and DaVinci Resolve without needing conversion.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does ClipPacker support GIFs posted on X?</summary>
+            <div class="faq-answer">Yes. X automatically converts uploaded animated GIFs into lightweight looping MP4 videos hosted on <code>video.twimg.com</code>. ClipPacker detects and downloads them cleanly as MP4 files.</div>
+          </details>
+        </div>
+
+        <h2>Usage Rights &amp; Troubleshooting</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is it legal to download media from X using ClipPacker?</summary>
+            <div class="faq-answer">ClipPacker is a neutral local tool designed for personal backup, offline study, research archiving, and saving your own content. You are responsible for respecting copyright law, creators' rights, and X's Terms of Service. Do not redistribute or commercially exploit copyrighted media without permission from the rights holder.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why is my browser asking "Save As" for every downloaded video?</summary>
+            <div class="faq-answer">If you have enabled "Ask where to save each file before downloading" in Chrome or Edge settings, the browser will prompt for each individual file. Turning that setting off lets batch downloads complete smoothly into your default Downloads folder.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>I found a bug after an X layout update. How can I report it?</summary>
+            <div class="faq-answer">X updates its frontend DOM periodically. If you notice a missing floating button or detection issue, please send us the details (browser version, extension version, and page type) via our <a href="/contact.html">Contact &amp; Support</a> page so we can ship a fix quickly.</div>
+          </details>
+        </div>
+
+        <section class="cta-banner">
+          <h2>Still Have Questions?</h2>
+          <p>Read our detailed step-by-step User Guide or get in touch with the ClipPacker team directly.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/guide.html">Read User Guide</a>
+            <a class="btn btn-secondary" href="/contact.html">Contact Support</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/" style="margin-bottom:10px;">
+            <img src="/logo.png" alt="ClipPacker" />
+            <span>ClipPacker</span>
+          </a>
+          <p style="font-size:13.5px; color:var(--muted); max-width:300px;">100% free, local-first Chrome and Edge extension for saving HD videos and bundling original images on X (Twitter) into a single ZIP archive.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/#features">Features</a></li>
+            <li><a href="/#screenshots">Screenshots</a></li>
+            <li><a href="/guide.html">User Guide</a></li>
+            <li><a href="/changelog.html">Changelog</a></li>
+            <li><a href="https://microsoftedge.microsoft.com/addons/detail/bddhpoopemhemmnclgbkjjaeondfncnc" target="_blank" rel="noopener noreferrer">Microsoft Edge Store</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/pkiepbgbjkfogilhhbjdehcaipmefpkb" target="_blank" rel="noopener noreferrer">Chrome Web Store</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/blog/">All Articles</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/blog/how-to-download-original-images-from-x.html">Original Images Guide</a></li>
+            <li><a href="/blog/x-video-resolution-and-mp4-guide.html">Video MP4 Guide</a></li>
+            <li><a href="/blog/browser-extension-vs-online-downloader-privacy.html">Extension vs. Web Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="/about.html">About ClipPacker</a></li>
+            <li><a href="/contact.html">Contact &amp; Support</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Use</a></li>
+            <li><a href="/privacy.html#disclaimer">Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ClipPacker. Independent third-party tool, not affiliated with X Corp.</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Use</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
