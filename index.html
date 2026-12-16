@@ -131,6 +131,15 @@
     .badge-no { color: #f87171; font-weight: 600; }
 
     .sec-footer-link { text-align: center; margin-top: -28px; margin-bottom: 56px; font-size: 14.5px; }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 720px) {
+      .articles-grid { grid-template-columns: 1fr; }
+    }
     .lightbox {
       position: fixed;
       inset: 0;
@@ -374,42 +383,42 @@
       <p class="sec-footer-link"><a href="/guide.html" data-i18n="readGuideLink">Read the complete step-by-step User Guide →</a></p>
 
       <section class="compare-box" aria-label="Architecture Comparison">
-        <h2>Why a Local Browser Extension Beats Online X Downloaders</h2>
-        <p>Traditional web-based video downloaders require copying links, waiting on rate-limited proxy servers, and dodging intrusive pop-up ads. ClipPacker eliminates the middleman entirely.</p>
+        <h2 data-i18n="cmpTitle">Why a Local Browser Extension Beats Online X Downloaders</h2>
+        <p data-i18n="cmpSub">Traditional web-based video downloaders require copying links, waiting on rate-limited proxy servers, and dodging intrusive pop-up ads. ClipPacker eliminates the middleman entirely.</p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Capability</th>
-                <th>ClipPacker (Local Extension)</th>
-                <th>Online Web Downloaders</th>
+                <th data-i18n="cmpCol1">Capability</th>
+                <th data-i18n="cmpCol2">ClipPacker (Local Extension)</th>
+                <th data-i18n="cmpCol3">Online Web Downloaders</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Privacy &amp; Data Flow</strong></td>
-                <td><span class="badge-yes">100% Local in Browser</span> — zero URLs sent to third-party servers</td>
-                <td><span class="badge-no">Server-Side</span> — tweet URLs and IP addresses logged by remote hosts</td>
+                <td><strong data-i18n="cmpR1Label">Privacy &amp; Data Flow</strong></td>
+                <td><span class="badge-yes" data-i18n="cmpR1Yes">100% Local in Browser</span> — <span data-i18n="cmpR1YesDesc">zero URLs sent to third-party servers</span></td>
+                <td><span class="badge-no" data-i18n="cmpR1No">Server-Side</span> — <span data-i18n="cmpR1NoDesc">tweet URLs and IP addresses logged by remote hosts</span></td>
               </tr>
               <tr>
-                <td><strong>Original Image Quality</strong></td>
-                <td><span class="badge-yes">Automatic <code>name=orig</code></span> lossless upgrade</td>
-                <td>Often saves compressed <code>medium</code> or <code>large</code> thumbnails</td>
+                <td><strong data-i18n="cmpR2Label">Original Image Quality</strong></td>
+                <td><span class="badge-yes" data-i18n="cmpR2Yes">Automatic name=orig</span> <span data-i18n="cmpR2YesDesc">lossless upgrade</span></td>
+                <td data-i18n="cmpR2NoDesc">Often saves compressed medium or large thumbnails</td>
               </tr>
               <tr>
-                <td><strong>Batch ZIP Packaging</strong></td>
-                <td><span class="badge-yes">Built-in Local ZIP</span> — bundle dozens or hundreds of photos at once</td>
-                <td><span class="badge-no">Single-Tweet Only</span> — must copy and paste every tweet URL</td>
+                <td><strong data-i18n="cmpR3Label">Batch ZIP Packaging</strong></td>
+                <td><span class="badge-yes" data-i18n="cmpR3Yes">Built-in Local ZIP</span> — <span data-i18n="cmpR3YesDesc">bundle dozens or hundreds of photos at once</span></td>
+                <td><span class="badge-no" data-i18n="cmpR3No">Single-Tweet Only</span> — <span data-i18n="cmpR3NoDesc">must copy and paste every tweet URL</span></td>
               </tr>
               <tr>
-                <td><strong>Multi-Resolution MP4</strong></td>
-                <td><span class="badge-yes">Auto-deduplicated dropdown</span> with highest bitrate preselected</td>
-                <td>Frequently broken by X API rate limits or server blocks</td>
+                <td><strong data-i18n="cmpR4Label">Multi-Resolution MP4</strong></td>
+                <td><span class="badge-yes" data-i18n="cmpR4Yes">Auto-deduplicated dropdown</span> <span data-i18n="cmpR4YesDesc">with highest bitrate preselected</span></td>
+                <td data-i18n="cmpR4NoDesc">Frequently broken by X API rate limits or server blocks</td>
               </tr>
               <tr>
-                <td><strong>Speed &amp; Workflow</strong></td>
-                <td><span class="badge-yes">One-click on-media button</span> without leaving x.com</td>
-                <td>Multi-step copy, switch tabs, paste, wait, and close redirects</td>
+                <td><strong data-i18n="cmpR5Label">Speed &amp; Workflow</strong></td>
+                <td><span class="badge-yes" data-i18n="cmpR5Yes">One-click on-media button</span> <span data-i18n="cmpR5YesDesc">without leaving x.com</span></td>
+                <td data-i18n="cmpR5NoDesc">Multi-step copy, switch tabs, paste, wait, and close redirects</td>
               </tr>
             </tbody>
           </table>
@@ -417,62 +426,62 @@
       </section>
 
       <div class="sec-head" id="guides">
-        <h2>Featured Technical Guides &amp; Articles</h2>
-        <p>Learn how X media delivery works under the hood, how to preserve original image quality, and how to archive threads safely.</p>
+        <h2 data-i18n="guidesTitle">Featured Technical Guides &amp; Articles</h2>
+        <p data-i18n="guidesSub">Learn how X media delivery works under the hood, how to preserve original image quality, and how to archive threads safely.</p>
       </div>
 
-      <section class="card-grid" aria-label="Featured Articles">
+      <section class="articles-grid" aria-label="Featured Articles">
         <article class="info-card">
-          <span class="tag">Image Quality</span>
-          <h3><a href="/blog/how-to-download-original-images-from-x.html">How X Image Compression Works &amp; How to Save True Original Quality</a></h3>
-          <p>Why right-clicking images on X saves compressed WebP or resized JPEGs, how <code>name=orig</code> works on <code>pbs.twimg.com</code>, and how to batch-archive photos cleanly.</p>
-          <a class="read-more" href="/blog/how-to-download-original-images-from-x.html">Read article →</a>
+          <span class="tag" data-i18n="art1Tag">Image Quality</span>
+          <h3><a href="/blog/how-to-download-original-images-from-x.html" data-i18n="art1Title">How X Image Compression Works &amp; How to Save True Original Quality</a></h3>
+          <p data-i18n="art1Desc">Why right-clicking images on X saves compressed WebP or resized JPEGs, how name=orig works on pbs.twimg.com, and how to batch-archive photos cleanly.</p>
+          <a class="read-more" href="/blog/how-to-download-original-images-from-x.html" data-i18n="readArticle">Read article →</a>
         </article>
 
         <article class="info-card">
-          <span class="tag">Video Guide</span>
-          <h3><a href="/blog/x-video-resolution-and-mp4-guide.html">Understanding X Video Resolutions, Bitrates, and MP4 Variants</a></h3>
-          <p>A practical breakdown of how X serves progressive MP4 streams alongside adaptive HLS playlists, and how to choose the optimal resolution for archiving or editing.</p>
-          <a class="read-more" href="/blog/x-video-resolution-and-mp4-guide.html">Read article →</a>
+          <span class="tag" data-i18n="art2Tag">Video Guide</span>
+          <h3><a href="/blog/x-video-resolution-and-mp4-guide.html" data-i18n="art2Title">Understanding X Video Resolutions, Bitrates, and MP4 Variants</a></h3>
+          <p data-i18n="art2Desc">A practical breakdown of how X serves progressive MP4 streams alongside adaptive HLS playlists, and how to choose the optimal resolution for archiving or editing.</p>
+          <a class="read-more" href="/blog/x-video-resolution-and-mp4-guide.html" data-i18n="readArticle">Read article →</a>
         </article>
 
         <article class="info-card">
-          <span class="tag">Privacy &amp; Security</span>
-          <h3><a href="/blog/browser-extension-vs-online-downloader-privacy.html">Local Browser Extension vs. Online Downloaders: Privacy &amp; Speed Compared</a></h3>
-          <p>Why local-first extensions avoid API rate limits, remote logging, and pop-up redirects—plus how to audit Chrome and Edge extension permissions yourself.</p>
-          <a class="read-more" href="/blog/browser-extension-vs-online-downloader-privacy.html">Read article →</a>
+          <span class="tag" data-i18n="art3Tag">Privacy &amp; Security</span>
+          <h3><a href="/blog/browser-extension-vs-online-downloader-privacy.html" data-i18n="art3Title">Local Browser Extension vs. Online Downloaders: Privacy &amp; Speed Compared</a></h3>
+          <p data-i18n="art3Desc">Why local-first extensions avoid API rate limits, remote logging, and pop-up redirects—plus how to audit Chrome and Edge extension permissions yourself.</p>
+          <a class="read-more" href="/blog/browser-extension-vs-online-downloader-privacy.html" data-i18n="readArticle">Read article →</a>
         </article>
 
         <article class="info-card">
-          <span class="tag">Workflow</span>
-          <h3><a href="/blog/organizing-archiving-x-media-collections.html">A Practical Workflow for Archiving Research Threads &amp; Design References on X</a></h3>
-          <p>Actionable tips for researchers, designers, and journalists: structuring ZIP archives, preserving attribution, and keeping large media collections organized.</p>
-          <a class="read-more" href="/blog/organizing-archiving-x-media-collections.html">Read article →</a>
+          <span class="tag" data-i18n="art4Tag">Workflow</span>
+          <h3><a href="/blog/organizing-archiving-x-media-collections.html" data-i18n="art4Title">A Practical Workflow for Archiving Research Threads &amp; Design References on X</a></h3>
+          <p data-i18n="art4Desc">Actionable tips for researchers, designers, and journalists: structuring ZIP archives, preserving attribution, and keeping large media collections organized.</p>
+          <a class="read-more" href="/blog/organizing-archiving-x-media-collections.html" data-i18n="readArticle">Read article →</a>
         </article>
       </section>
       <p class="sec-footer-link"><a href="/blog/" data-i18n="browseAllArticles">Browse all articles &amp; guides →</a></p>
 
       <div class="sec-head" id="quick-faq">
-        <h2>Frequently Asked Questions</h2>
-        <p>Quick answers to the most common questions about ClipPacker.</p>
+        <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+        <p data-i18n="faqSub">Quick answers to the most common questions about ClipPacker.</p>
       </div>
 
       <section class="faq-list" aria-label="Quick FAQ">
         <details class="faq-item" open>
-          <summary>Is ClipPacker really 100% free with no download limits?</summary>
-          <div class="faq-answer">Yes. Every feature—including HD MP4 video detection, original resolution (<code>name=orig</code>) image upgrades, and batch ZIP packaging—is completely free with no daily caps, no accounts, and no pro paywalls.</div>
+          <summary data-i18n="q1">Is ClipPacker really 100% free with no download limits?</summary>
+          <div class="faq-answer" data-i18n="a1">Yes. Every feature—including HD MP4 video detection, original resolution (name=orig) image upgrades, and batch ZIP packaging—is completely free with no daily caps, no accounts, and no pro paywalls.</div>
         </details>
         <details class="faq-item">
-          <summary>Does ClipPacker upload my browsing history or X account cookies?</summary>
-          <div class="faq-answer">No. ClipPacker has no backend server and performs 100% of media sniffing, resolution parsing, and ZIP compression locally inside your browser. Detected media for an active tab is stored temporarily in <code>chrome.storage.session</code> and cleared automatically when you close the tab.</div>
+          <summary data-i18n="q2">Does ClipPacker upload my browsing history or X account cookies?</summary>
+          <div class="faq-answer" data-i18n="a2">No. ClipPacker has no backend server and performs 100% of media sniffing, resolution parsing, and ZIP compression locally inside your browser. Detected media for an active tab is stored temporarily in chrome.storage.session and cleared automatically when you close the tab.</div>
         </details>
         <details class="faq-item">
-          <summary>Why do some videos only appear in the side panel after I start playing or scrolling past them?</summary>
-          <div class="faq-answer">X loads video streams dynamically to save bandwidth. As soon as a tweet's video player initializes or starts buffering on your screen, ClipPacker automatically captures all available MP4 resolution variants and deduplicates them in the side panel.</div>
+          <summary data-i18n="q3">Why do some videos only appear in the side panel after I start playing or scrolling past them?</summary>
+          <div class="faq-answer" data-i18n="a3">X loads video streams dynamically to save bandwidth. As soon as a tweet's video player initializes or starts buffering on your screen, ClipPacker automatically captures all available MP4 resolution variants and deduplicates them in the side panel.</div>
         </details>
         <details class="faq-item">
-          <summary>Which browsers are officially supported?</summary>
-          <div class="faq-answer">ClipPacker is officially published for both <strong>Microsoft Edge</strong> and <strong>Google Chrome</strong>, and also works seamlessly on other Chromium-based desktop browsers (such as Brave, Vivaldi, and Arc) that support the Chrome Web Store.</div>
+          <summary data-i18n="q4">Which browsers are officially supported?</summary>
+          <div class="faq-answer" data-i18n="a4">ClipPacker is officially published for both Microsoft Edge and Google Chrome, and also works seamlessly on other Chromium-based desktop browsers (such as Brave, Vivaldi, and Arc) that support the Chrome Web Store.</div>
         </details>
       </section>
       <p class="sec-footer-link"><a href="/faq.html" data-i18n="viewAllFaq">View all Frequently Asked Questions →</a></p>
@@ -503,9 +512,9 @@
           <ul>
             <li><a href="/blog/" data-i18n="footerAllArticles">All Articles</a></li>
             <li><a href="/faq.html" data-i18n="navFaq">FAQ</a></li>
-            <li><a href="/blog/how-to-download-original-images-from-x.html">Original Images Guide</a></li>
-            <li><a href="/blog/x-video-resolution-and-mp4-guide.html">Video MP4 Guide</a></li>
-            <li><a href="/blog/browser-extension-vs-online-downloader-privacy.html">Extension vs. Web Tools</a></li>
+            <li><a href="/blog/how-to-download-original-images-from-x.html" data-i18n="footerArtOrig">Original Images Guide</a></li>
+            <li><a href="/blog/x-video-resolution-and-mp4-guide.html" data-i18n="footerArtMp4">Video MP4 Guide</a></li>
+            <li><a href="/blog/browser-extension-vs-online-downloader-privacy.html" data-i18n="footerArtPrivacy">Extension vs. Web Tools</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -556,7 +565,27 @@
         howTitle: "三步上手 ClipPacker", howSub: "无需注册账号，也无需将推文链接复制到第三方网站，在浏览 X 时直接完成保存。",
         step1Title: "从官方商店安装", step1Desc: "在 Microsoft Edge 加载项商店或 Chrome 应用商店一键安装，仅申请在 x.com 检测媒体与本地保存所需的最小权限。",
         step2Title: "正常浏览 X 页面", step2Desc: "打开任意时间线、博主媒体页或长推文，ClipPacker 会在后台自动嗅探已加载的 MP4 视频流并将图片升级为原图链接。",
-        step3Title: "单张保存或一键打包 ZIP", step3Desc: "点击图片或视频右上角浮动按钮即刻保存，或在右侧面板按类型筛选、切换清晰度并将全部选中图片一键打包为 ZIP。"
+        step3Title: "单张保存或一键打包 ZIP", step3Desc: "点击图片或视频右上角浮动按钮即刻保存，或在右侧面板按类型筛选、切换清晰度并将全部选中图片一键打包为 ZIP。",
+        cmpTitle: "为什么本地浏览器扩展远胜在线 X 下载网站",
+        cmpSub: "传统在线下载站需要反复复制粘贴链接、忍受服务器限流与弹窗跳转广告；ClipPacker 彻底省去中间服务器，全程本地直出。",
+        cmpCol1: "对比维度", cmpCol2: "ClipPacker（本地扩展）", cmpCol3: "传统在线下载网站",
+        cmpR1Label: "隐私与数据流向", cmpR1Yes: "100% 浏览器本地处理", cmpR1YesDesc: "绝不向第三方服务器上传任何链接或记录", cmpR1No: "经过远程服务器", cmpR1NoDesc: "推文链接与 IP 地址会被第三方服务器记录",
+        cmpR2Label: "原图画质", cmpR2Yes: "自动升级 name=orig", cmpR2YesDesc: "始终保存无损最高分辨率原图", cmpR2NoDesc: "经常只保存被压缩的 medium 或 large 缩略图",
+        cmpR3Label: "批量 ZIP 打包", cmpR3Yes: "内置本地 ZIP 打包", cmpR3YesDesc: "一键将数十或数百张原图打成单个压缩包", cmpR3No: "仅支持单条推文", cmpR3NoDesc: "必须逐条复制并粘贴每条推文链接",
+        cmpR4Label: "多分辨率 MP4 视频", cmpR4Yes: "自动去重清晰度下拉", cmpR4YesDesc: "默认选中最高码率且可自由切换", cmpR4NoDesc: "经常因 X 接口限流或服务器封禁而解析失败",
+        cmpR5Label: "速度与操作效率", cmpR5Yes: "媒体右上角一键保存", cmpR5YesDesc: "无需离开 x.com 页面即可完成下载", cmpR5NoDesc: "复制、切标签、粘贴、等待、关闭弹窗广告",
+        guidesTitle: "精选技术指南与原创专题文章",
+        guidesSub: "深入了解 X 媒体分发原理、无损原图保存技巧与高效本地归档工作流。",
+        art1Tag: "原图画质", art1Title: "解析 X 图片压缩机制与 name=orig 无损原图保存方法", art1Desc: "为什么在 X 右键保存会得到压缩 WebP 或缩略图？拆解 pbs.twimg.com 参数机制与批量 ZIP 归档技巧。",
+        art2Tag: "视频指南", art2Title: "读懂 X 视频分辨率、码率与多版本 MP4 变体", art2Desc: "实用解析 X 如何同时提供渐进式 MP4 与自适应 HLS 流，以及如何按需挑选最佳清晰度。",
+        art3Tag: "隐私与安全", art3Title: "本地浏览器扩展 vs 在线下载站：隐私、速度与稳定性对比", art3Desc: "为什么本地优先扩展能避开限流、远程日志与弹窗跳转，以及如何自行审计 Chrome/Edge 扩展权限。",
+        art4Tag: "归档工作流", art4Title: "高效归档 X 长推文研究资料与设计参考图库的实战工作流", art4Desc: "面向研究者、设计师与创作者的实操指南：ZIP 打包、文件夹命名规范、保留出处与版权合规。",
+        readArticle: "阅读全文 →",
+        faqTitle: "常见问题（FAQ）", faqSub: "快速了解关于 ClipPacker 最受关注的核心问题。",
+        q1: "ClipPacker 真的 100% 免费且不限下载次数吗？", a1: "是的。包括高清 MP4 视频嗅探、name=orig 原图升级与批量 ZIP 打包在内的全部功能均永久免费，无每日次数限制、无需登录、无 Pro 付费墙。",
+        q2: "ClipPacker 会上传我的浏览记录或 X 账号 Cookie 吗？", a2: "绝不会。ClipPacker 没有任何后端服务器，所有媒体嗅探、分辨率解析与 ZIP 压缩均在本地浏览器完成。当前标签页嗅探记录仅暂存于 chrome.storage.session，关闭标签页自动清除。",
+        q3: "为什么有些视频需要滚动经过或点击播放后才会出现在右侧面板？", a3: "X 为节省带宽会延迟加载视频流。只要推文播放器进入视野或开始缓冲，ClipPacker 就会立即捕获全部可用 MP4 分辨率变体并自动去重显示在侧边栏中。",
+        q4: "目前官方支持哪些浏览器？", a4: "ClipPacker 已正式上架 Microsoft Edge 与 Google Chrome 官方商店，同时也完美兼容 Brave、Vivaldi、Arc 等基于 Chromium 内核的桌面浏览器。"
       },
       en: {
         badge: "100% Free Forever · No Paywalls · No Ads in Extension",
@@ -577,7 +606,27 @@
         howTitle: "How ClipPacker Works in 3 Simple Steps", howSub: "No accounts, no copy-pasting tweet URLs into sketchy websites. Everything happens natively while you browse X.",
         step1Title: "Install from Official Web Store", step1Desc: "Add ClipPacker from the Microsoft Edge Add-ons Store or Chrome Web Store. It requests only the minimal permissions needed to detect media on x.com and save files locally.",
         step2Title: "Browse X Normally", step2Desc: "Open any timeline, profile media tab, or thread on x.com. ClipPacker passively detects loaded MP4 streams and upgrades tweet photos to original resolution in the background.",
-        step3Title: "Save One or Pack Into ZIP", step3Desc: "Click the floating corner button on any photo or video to download it immediately, or open the side panel to filter media, pick video resolutions, and export all selected images in one ZIP."
+        step3Title: "Save One or Pack Into ZIP", step3Desc: "Click the floating corner button on any photo or video to download it immediately, or open the side panel to filter media, pick video resolutions, and export all selected images in one ZIP.",
+        cmpTitle: "Why a Local Browser Extension Beats Online X Downloaders",
+        cmpSub: "Traditional web-based video downloaders require copying links, waiting on rate-limited proxy servers, and dodging intrusive pop-up ads. ClipPacker eliminates the middleman entirely.",
+        cmpCol1: "Capability", cmpCol2: "ClipPacker (Local Extension)", cmpCol3: "Online Web Downloaders",
+        cmpR1Label: "Privacy & Data Flow", cmpR1Yes: "100% Local in Browser", cmpR1YesDesc: "zero URLs sent to third-party servers", cmpR1No: "Server-Side", cmpR1NoDesc: "tweet URLs and IP addresses logged by remote hosts",
+        cmpR2Label: "Original Image Quality", cmpR2Yes: "Automatic name=orig", cmpR2YesDesc: "lossless upgrade", cmpR2NoDesc: "Often saves compressed medium or large thumbnails",
+        cmpR3Label: "Batch ZIP Packaging", cmpR3Yes: "Built-in Local ZIP", cmpR3YesDesc: "bundle dozens or hundreds of photos at once", cmpR3No: "Single-Tweet Only", cmpR3NoDesc: "must copy and paste every tweet URL",
+        cmpR4Label: "Multi-Resolution MP4", cmpR4Yes: "Auto-deduplicated dropdown", cmpR4YesDesc: "with highest bitrate preselected", cmpR4NoDesc: "Frequently broken by X API rate limits or server blocks",
+        cmpR5Label: "Speed & Workflow", cmpR5Yes: "One-click on-media button", cmpR5YesDesc: "without leaving x.com", cmpR5NoDesc: "Multi-step copy, switch tabs, paste, wait, and close redirects",
+        guidesTitle: "Featured Technical Guides & Articles",
+        guidesSub: "Learn how X media delivery works under the hood, how to preserve original image quality, and how to archive threads safely.",
+        art1Tag: "Image Quality", art1Title: "How X Image Compression Works & How to Save True Original Quality", art1Desc: "Why right-clicking images on X saves compressed WebP or resized JPEGs, how name=orig works on pbs.twimg.com, and how to batch-archive photos cleanly.",
+        art2Tag: "Video Guide", art2Title: "Understanding X Video Resolutions, Bitrates, and MP4 Variants", art2Desc: "A practical breakdown of how X serves progressive MP4 streams alongside adaptive HLS playlists, and how to choose the optimal resolution for archiving or editing.",
+        art3Tag: "Privacy & Security", art3Title: "Local Browser Extension vs. Online Downloaders: Privacy & Speed Compared", art3Desc: "Why local-first extensions avoid API rate limits, remote logging, and pop-up redirects—plus how to audit Chrome and Edge extension permissions yourself.",
+        art4Tag: "Workflow", art4Title: "A Practical Workflow for Archiving Research Threads & Design References on X", art4Desc: "Actionable tips for researchers, designers, and journalists: structuring ZIP archives, preserving attribution, and keeping large media collections organized.",
+        readArticle: "Read article →",
+        faqTitle: "Frequently Asked Questions", faqSub: "Quick answers to the most common questions about ClipPacker.",
+        q1: "Is ClipPacker really 100% free with no download limits?", a1: "Yes. Every feature—including HD MP4 video detection, original resolution (name=orig) image upgrades, and batch ZIP packaging—is completely free with no daily caps, no accounts, and no pro paywalls.",
+        q2: "Does ClipPacker upload my browsing history or X account cookies?", a2: "No. ClipPacker has no backend server and performs 100% of media sniffing, resolution parsing, and ZIP compression locally inside your browser. Detected media for an active tab is stored temporarily in chrome.storage.session and cleared automatically when you close the tab.",
+        q3: "Why do some videos only appear in the side panel after I start playing or scrolling past them?", a3: "X loads video streams dynamically to save bandwidth. As soon as a tweet's video player initializes or starts buffering on your screen, ClipPacker automatically captures all available MP4 resolution variants and deduplicates them in the side panel.",
+        q4: "Which browsers are officially supported?", a4: "ClipPacker is officially published for both Microsoft Edge and Google Chrome, and also works seamlessly on other Chromium-based desktop browsers (such as Brave, Vivaldi, and Arc) that support the Chrome Web Store."
       },
       es: {
         badge: "100% Gratis siempre · Sin muros de pago · Sin anuncios",
@@ -592,9 +641,32 @@
         f6Title: "100% local y privado", f6Desc: "Sin servidores externos, sin anuncios y sin rastreo. Todo ocurre únicamente dentro de tu navegador.",
         shotTitle: "Vista real de la interfaz en 8 idiomas", shotSub: "Haz clic en cualquier idioma para ver el panel real de ClipPacker, incluido el diseño RTL completo para árabe.",
         sp1: "Contador en vivo de Todo, Videos y Fotos",
-        sp2: "Selector de resolución por video (1280x720, 720x720)",
+        sp2: "Selector de resolución por video (1920x1080, 1280x720, 720x720)",
         sp3: "Descarga combinada en un clic (ZIP de fotos + videos)",
-        sp4: "Haz clic en la captura para ampliarla"
+        sp4: "Haz clic en la captura para ampliarla",
+        howTitle: "Cómo funciona ClipPacker en 3 pasos", howSub: "Sin cuentas ni copiar enlaces en sitios dudosos. Todo sucede directamente mientras navegas por X.",
+        step1Title: "Instala desde la tienda oficial", step1Desc: "Añade ClipPacker desde Microsoft Edge Add-ons o Chrome Web Store con permisos mínimos.",
+        step2Title: "Navega por X normalmente", step2Desc: "Abre cualquier timeline, perfil o hilo en x.com; ClipPacker detecta los MP4 y mejora las fotos a resolución original automáticamente.",
+        step3Title: "Guarda uno o empaqueta en ZIP", step3Desc: "Usa el botón flotante para descargas rápidas o el panel lateral para elegir resolución y exportar todas las fotos en un ZIP.",
+        cmpTitle: "Por qué una extensión local supera a los descargadores web",
+        cmpSub: "Los sitios web exigen copiar enlaces, sufren límites de API y muestran anuncios emergentes. ClipPacker elimina al intermediario.",
+        cmpCol1: "Capacidad", cmpCol2: "ClipPacker (Extensión local)", cmpCol3: "Descargadores web online",
+        cmpR1Label: "Privacidad y datos", cmpR1Yes: "100% local en el navegador", cmpR1YesDesc: "sin enviar enlaces a servidores externos", cmpR1No: "En servidor remoto", cmpR1NoDesc: "registran enlaces e IP del usuario",
+        cmpR2Label: "Calidad original", cmpR2Yes: "Mejora automática name=orig", cmpR2YesDesc: "sin pérdida de resolución", cmpR2NoDesc: "Suelen guardar miniaturas comprimidas medium o large",
+        cmpR3Label: "Empaquetado ZIP", cmpR3Yes: "ZIP local integrado", cmpR3YesDesc: "agrupa cientos de fotos a la vez", cmpR3No: "Un tuit a la vez", cmpR3NoDesc: "requiere copiar y pegar cada enlace",
+        cmpR4Label: "MP4 multi-resolución", cmpR4Yes: "Menú sin duplicados", cmpR4YesDesc: "con la máxima calidad preseleccionada", cmpR4NoDesc: "Se rompen con frecuencia por límites de X",
+        cmpR5Label: "Velocidad y flujo", cmpR5Yes: "Botón de un clic sobre el medio", cmpR5YesDesc: "sin salir de x.com", cmpR5NoDesc: "Copiar, cambiar pestaña, pegar y cerrar redirecciones",
+        guidesTitle: "Guías técnicas y artículos destacados", guidesSub: "Aprende cómo entrega X sus medios, cómo conservar calidad original y cómo archivar hilos de forma segura.",
+        art1Tag: "Calidad de imagen", art1Title: "Cómo funciona la compresión de imágenes en X y cómo guardar calidad original", art1Desc: "Por qué hacer clic derecho guarda archivos comprimidos y cómo funciona name=orig en pbs.twimg.com.",
+        art2Tag: "Guía de video", art2Title: "Resoluciones, tasas de bits y variantes MP4 en X", art2Desc: "Cómo sirve X videos MP4 progresivos junto a HLS y cómo elegir la mejor resolución.",
+        art3Tag: "Privacidad", art3Title: "Extensión local vs. descargadores online: privacidad y velocidad", art3Desc: "Por qué las extensiones locales evitan bloqueos y rastreo, y cómo revisar permisos.",
+        art4Tag: "Flujo de trabajo", art4Title: "Flujo práctico para archivar hilos de investigación y referencias en X", art4Desc: "Consejos para organizar archivos ZIP, conservar la atribución y estructurar colecciones.",
+        readArticle: "Leer artículo →",
+        faqTitle: "Preguntas frecuentes", faqSub: "Respuestas rápidas a las dudas más comunes sobre ClipPacker.",
+        q1: "¿ClipPacker es realmente 100% gratis y sin límites?", a1: "Sí. Todas las funciones—detección de MP4 HD, fotos name=orig y empaquetado ZIP—son gratuitas para siempre, sin cuentas ni muros de pago.",
+        q2: "¿ClipPacker sube mi historial o cookies de X?", a2: "No. No tiene servidor remoto y procesa todo en local. La lista de cada pestaña se guarda temporalmente en chrome.storage.session y se borra al cerrarla.",
+        q3: "¿Por qué algunos videos aparecen solo al reproducirlos o desplazarse?", a3: "X carga los flujos de video de forma diferida. En cuanto el reproductor inicia, ClipPacker captura y agrupa todas las resoluciones MP4.",
+        q4: "¿Qué navegadores son compatibles?", a4: "ClipPacker está disponible oficialmente para Microsoft Edge y Google Chrome, y funciona en navegadores Chromium como Brave, Vivaldi y Arc."
       },
       fr: {
         badge: "100% Gratuit à vie · Sans abonnement · Sans pub",
@@ -609,9 +681,32 @@
         f6Title: "100% local et privé", f6Desc: "Aucun serveur externe, aucune publicité, aucun suivi. Tout reste strictement dans votre navigateur.",
         shotTitle: "Aperçu réel de l'interface en 8 langues", shotSub: "Cliquez sur une langue pour voir la capture réelle du panneau ClipPacker, y compris le mode RTL pour l'arabe.",
         sp1: "Compteur en direct pour Tout, Vidéos et Images",
-        sp2: "Sélecteur de résolution par vidéo (1280x720, 720x720)",
+        sp2: "Sélecteur de résolution par vidéo (1920x1080, 1280x720, 720x720)",
         sp3: "Téléchargement combiné en un clic (Images ZIP + Vidéos)",
-        sp4: "Cliquez sur la capture pour l'agrandir"
+        sp4: "Cliquez sur la capture pour l'agrandir",
+        howTitle: "Comment fonctionne ClipPacker en 3 étapes", howSub: "Sans compte ni copier-coller d'URL sur des sites tiers. Tout se fait nativement sur X.",
+        step1Title: "Installer depuis la boutique officielle", step1Desc: "Ajoutez ClipPacker depuis Microsoft Edge Add-ons ou le Chrome Web Store avec des permissions minimales.",
+        step2Title: "Naviguer normalement sur X", step2Desc: "Ouvrez n'importe quel fil ou profil sur x.com ; ClipPacker détecte les flux MP4 et passe les photos en qualité originale.",
+        step3Title: "Enregistrer ou créer un ZIP", step3Desc: "Cliquez sur le bouton flottant ou ouvrez le panneau latéral pour filtrer, choisir la qualité et exporter vos images en ZIP.",
+        cmpTitle: "Pourquoi une extension locale surpasse les sites de téléchargement",
+        cmpSub: "Les sites web imposent de copier les liens, subissent des blocages et affichent des pop-ups. ClipPacker supprime tout intermédiaire.",
+        cmpCol1: "Critère", cmpCol2: "ClipPacker (Extension locale)", cmpCol3: "Téléchargeurs web en ligne",
+        cmpR1Label: "Confidentialité", cmpR1Yes: "100% local dans le navigateur", cmpR1YesDesc: "aucune URL envoyée à un serveur tiers", cmpR1No: "Côté serveur", cmpR1NoDesc: "URLs et adresses IP enregistrées à distance",
+        cmpR2Label: "Qualité d'image", cmpR2Yes: "Upgrade auto name=orig", cmpR2YesDesc: "résolution d'origine préservée", cmpR2NoDesc: "Enregistre souvent des miniatures medium ou large",
+        cmpR3Label: "Archive ZIP groupée", cmpR3Yes: "ZIP local intégré", cmpR3YesDesc: "regroupe des centaines de photos en un clic", cmpR3No: "Un seul tweet", cmpR3NoDesc: "copier-coller manuel pour chaque tweet",
+        cmpR4Label: "MP4 multi-résolutions", cmpR4Yes: "Menu dédupliqué", cmpR4YesDesc: "meilleur débit présélectionné", cmpR4NoDesc: "Souvent bloqué par les limites d'API de X",
+        cmpR5Label: "Vitesse", cmpR5Yes: "Bouton en un clic", cmpR5YesDesc: "sans quitter x.com", cmpR5NoDesc: "Copier, changer d'onglet, coller et fermer les pubs",
+        guidesTitle: "Guides techniques et articles à la une", guidesSub: "Comprenez la diffusion média sur X, la qualité originale et les meilleures méthodes d'archivage.",
+        art1Tag: "Qualité image", art1Title: "Compression d'images sur X et sauvegarde en qualité originale", art1Desc: "Pourquoi le clic droit compresse les images et comment fonctionne name=orig sur pbs.twimg.com.",
+        art2Tag: "Guide vidéo", art2Title: "Comprendre les résolutions, débits et variantes MP4 sur X", art2Desc: "Comment X sert les flux MP4 et HLS et comment choisir la résolution idéale.",
+        art3Tag: "Confidentialité", art3Title: "Extension locale vs téléchargeurs en ligne : vie privée et vitesse", art3Desc: "Pourquoi les extensions locales évitent le pistage et comment vérifier leurs permissions.",
+        art4Tag: "Méthode", art4Title: "Archiver efficacement vos fils de recherche et références sur X", art4Desc: "Conseils concrets pour structurer vos ZIP, conserver les sources et organiser vos dossiers.",
+        readArticle: "Lire l'article →",
+        faqTitle: "Foire aux questions", faqSub: "Réponses rapides aux questions les plus fréquentes sur ClipPacker.",
+        q1: "ClipPacker est-il vraiment 100% gratuit et illimité ?", a1: "Oui. Toutes les fonctions—vidéos MP4 HD, images name=orig et ZIP groupé—sont gratuites sans limite ni abonnement.",
+        q2: "ClipPacker envoie-t-il mon historique ou mes cookies X ?", a2: "Non. Tout s'exécute localement sans serveur externe. Les médias détectés restent en mémoire de session et disparaissent à la fermeture de l'onglet.",
+        q3: "Pourquoi certaines vidéos apparaissent-elles après lecture ou défilement ?", a3: "X charge les vidéos à la demande. Dès que le lecteur s'initialise, ClipPacker capture et regroupe toutes les variantes MP4.",
+        q4: "Quels navigateurs sont pris en charge ?", a4: "ClipPacker est officiellement publié pour Microsoft Edge et Google Chrome, et fonctionne sur Brave, Vivaldi et Arc."
       },
       de: {
         badge: "100% Dauerhaft kostenlos · Keine Paywall · Keine Werbung",
@@ -626,9 +721,32 @@
         f6Title: "100% lokal & privat", f6Desc: "Keine externen Server, keine Werbung, kein Tracking. Alles passiert ausschließlich in deinem Browser.",
         shotTitle: "Echte Oberflächen-Vorschau in 8 Sprachen", shotSub: "Klicke auf eine Sprache, um das echte ClipPacker-Panel inklusive RTL-Layout für Arabisch anzusehen.",
         sp1: "Live-Zähler für Alle, Videos und Bilder",
-        sp2: "Auflösungsauswahl pro Video (z. B. 1280x720, 720x720)",
+        sp2: "Auflösungsauswahl pro Video (z. B. 1920x1080, 1280x720, 720x720)",
         sp3: "Kombinierter Ein-Klick-Download (Bilder-ZIP + Videos)",
-        sp4: "Klicke auf den Screenshot zum Vergrößern"
+        sp4: "Klicke auf den Screenshot zum Vergrößern",
+        howTitle: "So funktioniert ClipPacker in 3 Schritten", howSub: "Kein Konto, kein Link-Kopieren auf fremde Webseiten. Alles läuft direkt beim Surfen auf X.",
+        step1Title: "Aus dem offiziellen Store installieren", step1Desc: "Füge ClipPacker aus dem Microsoft Edge Add-ons Store oder Chrome Web Store mit minimalen Berechtigungen hinzu.",
+        step2Title: "Normal auf X surfen", step2Desc: "Öffne Timelines, Profile oder Threads auf x.com – ClipPacker erkennt MP4-Streams und Originalbilder im Hintergrund.",
+        step3Title: "Einzeln speichern oder als ZIP packen", step3Desc: "Nutze den schwebenden Button oder das Seitenpanel zum Filtern, Auswählen der Videoqualität und ZIP-Export.",
+        cmpTitle: "Warum eine lokale Erweiterung Online-Downloader schlägt",
+        cmpSub: "Web-Downloader erfordern Link-Kopieren, scheitern oft an Rate-Limits und zeigen Pop-up-Werbung. ClipPacker arbeitet direkt lokal.",
+        cmpCol1: "Funktion", cmpCol2: "ClipPacker (Lokale Erweiterung)", cmpCol3: "Online-Web-Downloader",
+        cmpR1Label: "Datenschutz", cmpR1Yes: "100% lokal im Browser", cmpR1YesDesc: "keine URLs an fremde Server gesendet", cmpR1No: "Serverseitig", cmpR1NoDesc: "Tweet-URLs und IPs werden protokolliert",
+        cmpR2Label: "Originalbildqualität", cmpR2Yes: "Automatisches name=orig", cmpR2YesDesc: "verlustfreie Originalauflösung", cmpR2NoDesc: "Speichert oft komprimierte medium- oder large-Vorschauen",
+        cmpR3Label: "Stapel-ZIP-Archiv", cmpR3Yes: "Integriertes lokales ZIP", cmpR3YesDesc: "hunderte Fotos auf einmal bündeln", cmpR3No: "Nur einzelne Tweets", cmpR3NoDesc: "jeder Tweet-Link muss einzeln eingefügt werden",
+        cmpR4Label: "MP4-Auflösungen", cmpR4Yes: "Duplikatfreies Menü", cmpR4YesDesc: "höchste Bitrate vorausgewählt", cmpR4NoDesc: "Häufig durch X-API-Limits blockiert",
+        cmpR5Label: "Geschwindigkeit", cmpR5Yes: "Ein-Klick-Button", cmpR5YesDesc: "ohne x.com zu verlassen", cmpR5NoDesc: "Kopieren, Tab wechseln, einfügen, Pop-ups schließen",
+        guidesTitle: "Ausgewählte technische Anleitungen & Artikel", guidesSub: "Erfahre mehr über X-Medienformate, Originalbildqualität und saubere Archivierungs-Workflows.",
+        art1Tag: "Bildqualität", art1Title: "Wie X-Bildkompression funktioniert & wie du Originalqualität speicherst", art1Desc: "Warum Rechtsklick-Speichern Qualität verliert und wie name=orig auf pbs.twimg.com funktioniert.",
+        art2Tag: "Video-Guide", art2Title: "X-Videoauflösungen, Bitraten und MP4-Varianten verstehen", art2Desc: "Wie X progressive MP4s und HLS ausliefert und wie du die beste Qualität auswählst.",
+        art3Tag: "Datenschutz", art3Title: "Lokale Erweiterung vs. Online-Downloader im Vergleich", art3Desc: "Warum lokale Erweiterungen stabiler und privater sind – plus Tipps zur Berechtigungsprüfung.",
+        art4Tag: "Workflow", art4Title: "Praxis-Workflow zum Archivieren von Threads & Design-Referenzen", art4Desc: "Strukturierte ZIP-Archive, Quellenangaben und ordentliche Medienbibliotheken.",
+        readArticle: "Artikel lesen →",
+        faqTitle: "Häufig gestellte Fragen", faqSub: "Schnelle Antworten auf die wichtigsten Fragen zu ClipPacker.",
+        q1: "Ist ClipPacker wirklich 100% kostenlos ohne Limits?", a1: "Ja. Alle Funktionen – HD-MP4-Erkennung, name=orig-Originalbilder und ZIP-Export – sind dauerhaft kostenlos ohne Konto oder Paywall.",
+        q2: "Lädt ClipPacker meinen Verlauf oder X-Cookies hoch?", a2: "Nein. Alles läuft ohne externen Server lokal im Browser. Erkannte Tab-Medien liegen nur temporär in chrome.storage.session.",
+        q3: "Warum erscheinen manche Videos erst beim Abspielen oder Scrollen?", a3: "X lädt Videostreams erst bei Bedarf. Sobald der Player startet, erfasst ClipPacker automatisch alle MP4-Auflösungen.",
+        q4: "Welche Browser werden unterstützt?", a4: "Offiziell unterstützt werden Microsoft Edge und Google Chrome sowie Chromium-Browser wie Brave, Vivaldi und Arc."
       },
       ar: {
         badge: "مجاني 100% للأبد · بلا اشتراكات · بلا إعلانات",
@@ -643,9 +761,32 @@
         f6Title: "محلي 100% ويحافظ على الخصوصية", f6Desc: "لا خوادم خارجية، لا إعلانات، ولا تتبع. كل عمليات الفحص والضغط والتنزيل تتم داخل متصفحك فقط.",
         shotTitle: "معاينة حقيقية للواجهة بـ 8 لغات", shotSub: "اضغط على أي لغة أدناه لمشاهدة لقطة حقيقية للوحة ClipPacker بما في ذلك تخطيط RTL الكامل للعربية.",
         sp1: "عداد مباشر للكل والفيديوهات والصور",
-        sp2: "قائمة لاختيار دقة كل فيديو (مثل 1280x720 و720x720)",
+        sp2: "قائمة لاختيار دقة كل فيديو (مثل 1920x1080 و1280x720 و720x720)",
         sp3: "تنزيل مدمج بنقرة واحدة (صور ZIP + فيديوهات)",
-        sp4: "اضغط على الصورة لتكبيرها بالحجم الكامل"
+        sp4: "اضغط على الصورة لتكبيرها بالحجم الكامل",
+        howTitle: "كيف يعمل ClipPacker في 3 خطوات بسيطة", howSub: "لا حاجة لحسابات أو نسخ الروابط إلى مواقع خارجية؛ كل شيء يتم محلياً أثناء تصفح X.",
+        step1Title: "التثبيت من المتجر الرسمي", step1Desc: "أضف ClipPacker من متجر Microsoft Edge أو Chrome بأقل أذونات ممكنة.",
+        step2Title: "تصفح X كالمعتاد", step2Desc: "افتح أي صفحة أو سلسلة تغريدات؛ يكتشف ClipPacker تلقائياً فيديوهات MP4 ويرقّي الصور إلى الدقة الأصلية.",
+        step3Title: "حفظ فوري أو ضغط ZIP", step3Desc: "اضغط الزر العائم للتنزيل المباشر أو افتح اللوحة الجانبية لاختيار الدقة وتصدير الصور في ملف ZIP واحد.",
+        cmpTitle: "لماذا تتفوق الإضافة المحلية على مواقع التنزيل عبر الإنترنت",
+        cmpSub: "مواقع التنزيل التقليدية تتطلب نسخ الروابط وتتعطل بسبب القيود وتمتلئ بالإعلانات المنبثقة. ClipPacker يزيل الوسيط بالكامل.",
+        cmpCol1: "الميزة", cmpCol2: "ClipPacker (إضافة محلية)", cmpCol3: "مواقع التنزيل عبر الإنترنت",
+        cmpR1Label: "الخصوصية وتدفق البيانات", cmpR1Yes: "محلي 100% بالمتصفح", cmpR1YesDesc: "لا يتم إرسال أي رابط لخادم خارجي", cmpR1No: "خادم خارجي", cmpR1NoDesc: "تسجيل روابط التغريدات وعنوان IP",
+        cmpR2Label: "جودة الصور الأصلية", cmpR2Yes: "ترقية تلقائية name=orig", cmpR2YesDesc: "أعلى دقة أصلية بدون ضغط", cmpR2NoDesc: "غالباً تحفظ صوراً مصغرة مضغوطة",
+        cmpR3Label: "تجميع ZIP دفعة واحدة", cmpR3Yes: "ضغط ZIP محلي مدمج", cmpR3YesDesc: "تجميع مئات الصور في ملف واحد", cmpR3No: "تغريدة واحدة فقط", cmpR3NoDesc: "نسخ ولصق كل رابط على حدة",
+        cmpR4Label: "فيديو MP4 متعدد الدقات", cmpR4Yes: "قائمة دقات بلا تكرار", cmpR4YesDesc: "تحديد أعلى جودة تلقائياً", cmpR4NoDesc: "تتعطل كثيراً بسبب قيود X",
+        cmpR5Label: "السرعة وسهولة العمل", cmpR5Yes: "زر تنزيل بنقرة واحدة", cmpR5YesDesc: "دون مغادرة x.com", cmpR5NoDesc: "نسخ وتبديل تبويبات وإغلاق نوافذ منبثقة",
+        guidesTitle: "أدلة تقنية ومقالات مميزة", guidesSub: "تعرّف على آلية عرض الوسائط في X وحفظ الجودة الأصلية وأرشفة السلاسل بأمان.",
+        art1Tag: "جودة الصور", art1Title: "كيف يعمل ضغط الصور في X وحفظ الجودة الأصلية name=orig", art1Desc: "لماذا يحفظ النقر بالزر الأيمن صوراً مضغوطة وكيف تستفيد من name=orig.",
+        art2Tag: "دليل الفيديو", art2Title: "فهم دقات فيديو X ومعدل البت وخيارات MP4", art2Desc: "شرح عملي لملفات MP4 وHLS وكيفية اختيار أفضل دقة للأرشفة.",
+        art3Tag: "الخصوصية", art3Title: "الإضافة المحلية مقابل مواقع التنزيل: مقارنة شاملة", art3Desc: "لماذا الإضافات المحلية أكثر أماناً وثباتاً وكيف تراجع أذونات المتصفح.",
+        art4Tag: "سير العمل", art4Title: "سير عمل عملي لأرشفة سلاسل البحث ومراجع التصميم على X", art4Desc: "نصائح لتنظيم ملفات ZIP وحفظ المصادر وإدارة المكتبات البصرية.",
+        readArticle: "اقرأ المقال ←",
+        faqTitle: "الأسئلة الشائعة", faqSub: "إجابات سريعة لأكثر الأسئلة شيوعاً حول ClipPacker.",
+        q1: "هل ClipPacker مجاني 100% فعلاً وبلا حدود؟", a1: "نعم، جميع الميزات بما فيها MP4 HD وترقية الصور الأصلية وضغط ZIP مجانية للأبد بلا حسابات أو قيود يومية.",
+        q2: "هل يرفع ClipPacker سجل تصفحي أو ملفات تعريف X؟", a2: "لا أبداً. لا توجد خوادم خارجية، وتُحفظ قائمة الوسائط مؤقتاً في ذاكرة الجلسة وتُمسح تلقائياً عند إغلاق التبويب.",
+        q3: "لماذا تظهر بعض الفيديوهات فقط بعد التشغيل أو التمرير؟", a3: "يقوم X بتحميل الفيديو عند الحاجة لتوفير البيانات؛ وبمجرد بدء المشغل يلتقط ClipPacker كل دقات MP4 تلقائياً.",
+        q4: "ما المتصفحات المدعومة رسمياً؟", a4: "يدعم رسمياً Microsoft Edge وGoogle Chrome ويعمل بسلاسة على متصفحات Chromium مثل Brave وVivaldi وArc."
       },
       ru: {
         badge: "100% Бесплатно навсегда · Без подписок · Без рекламы",
@@ -660,9 +801,32 @@
         f6Title: "100% локально и приватно", f6Desc: "Никаких внешних серверов, рекламы и трекеров. Всё выполняется исключительно в вашем браузере.",
         shotTitle: "Реальный интерфейс на 8 языках", shotSub: "Нажмите на любой язык ниже, чтобы увидеть реальный скриншот панели ClipPacker, включая RTL для арабского.",
         sp1: "Счётчик в реальном времени для Всех, Видео и Фото",
-        sp2: "Выбор разрешения для каждого видео (1280x720, 720x720)",
+        sp2: "Выбор разрешения для каждого видео (1920x1080, 1280x720, 720x720)",
         sp3: "Комбинированная загрузка в один клик (ZIP фото + видео)",
-        sp4: "Нажмите на скриншот справа для увеличения"
+        sp4: "Нажмите на скриншот справа для увеличения",
+        howTitle: "Как работает ClipPacker за 3 шага", howSub: "Без аккаунтов и копирования ссылок на сторонние сайты. Всё работает прямо внутри X.",
+        step1Title: "Установите из официального магазина", step1Desc: "Добавьте ClipPacker из Microsoft Edge Add-ons или Chrome Web Store с минимальными разрешениями.",
+        step2Title: "Листайте X как обычно", step2Desc: "Откройте ленту, профиль или тред на x.com — ClipPacker сам найдёт MP4 и обновит фото до оригинала.",
+        step3Title: "Сохраните одно фото или весь ZIP", step3Desc: "Нажмите плавающую кнопку или откройте боковую панель для выбора качества видео и экспорта фото в ZIP.",
+        cmpTitle: "Почему локальное расширение лучше онлайн-загрузчиков",
+        cmpSub: "Веб-сайты требуют копировать ссылки, ломаются из-за лимитов X и показывают навязчивые всплывающие окна. ClipPacker работает локально.",
+        cmpCol1: "Параметр", cmpCol2: "ClipPacker (Локально)", cmpCol3: "Онлайн-загрузчики",
+        cmpR1Label: "Приватность", cmpR1Yes: "100% локально в браузере", cmpR1YesDesc: "ссылки не уходят на внешние серверы", cmpR1No: "Через сервер", cmpR1NoDesc: "URL твитов и IP сохраняются на чужих хостах",
+        cmpR2Label: "Качество фото", cmpR2Yes: "Авто name=orig", cmpR2YesDesc: "оригинал без сжатия", cmpR2NoDesc: "Часто сохраняют сжатые medium или large превью",
+        cmpR3Label: "Пакетный ZIP", cmpR3Yes: "Встроенный локальный ZIP", cmpR3YesDesc: "сотни фото в один архив", cmpR3No: "Только один твит", cmpR3NoDesc: "нужно копировать каждую ссылку вручную",
+        cmpR4Label: "MP4 разного качества", cmpR4Yes: "Список без дублей", cmpR4YesDesc: "максимальный битрейт по умолчанию", cmpR4NoDesc: "Часто не работают из-за лимитов API X",
+        cmpR5Label: "Скорость работы", cmpR5Yes: "Кнопка в один клик", cmpR5YesDesc: "не покидая x.com", cmpR5NoDesc: "Копирование, переключение вкладок и закрытие рекламы",
+        guidesTitle: "Избранные технические статьи и руководства", guidesSub: "Узнайте, как устроена доставка медиа в X, как сохранять оригиналы и организовывать архивы.",
+        art1Tag: "Качество фото", art1Title: "Как работает сжатие фото на X и как сохранять оригинал name=orig", art1Desc: "Почему правый клик даёт сжатые копии и как использовать pbs.twimg.com.",
+        art2Tag: "Видео", art2Title: "Разрешения, битрейт и варианты MP4 в видео на X", art2Desc: "Разбор прогрессивного MP4 и HLS и выбор оптимального качества.",
+        art3Tag: "Приватность", art3Title: "Локальное расширение против онлайн-загрузчиков", art3Desc: "Почему локальный подход безопаснее и как проверить разрешения расширения.",
+        art4Tag: "Рабочий процесс", art4Title: "Практический способ архивировать треды и референсы с X", art4Desc: "Советы по структуре ZIP-архивов, указанию авторства и порядку в папках.",
+        readArticle: "Читать статью →",
+        faqTitle: "Часто задаваемые вопросы", faqSub: "Быстрые ответы на самые популярные вопросы о ClipPacker.",
+        q1: "ClipPacker действительно 100% бесплатен и без лимитов?", a1: "Да. Все функции—HD MP4, оригиналы name=orig и пакетный ZIP—бесплатны навсегда, без аккаунтов и ограничений.",
+        q2: "Передаёт ли ClipPacker историю браузера или cookies X?", a2: "Нет. У расширения нет сервера, всё обрабатывается локально, а список медиа вкладки очищается при её закрытии.",
+        q3: "Почему некоторые видео появляются только после прокрутки или запуска?", a3: "X подгружает видеопотоки лениво. Как только плеер инициализируется, ClipPacker сразу собирает все варианты MP4.",
+        q4: "Какие браузеры поддерживаются официально?", a4: "Microsoft Edge и Google Chrome, а также браузеры на Chromium (Brave, Vivaldi, Arc)."
       },
       ja: {
         badge: "完全無料・回数無制限 · 課金なし · 広告なし",
@@ -677,9 +841,32 @@
         f6Title: "100% ローカル処理＆プライバシー保護", f6Desc: "外部サーバー通信なし・広告なし・追跡なし。検出から ZIP 作成まですべてブラウザ内で完結します。",
         shotTitle: "8言語のリアル画面プレビュー", shotSub: "下の言語タブをクリックすると、アラビア語の RTL レイアウトを含む実際のパネル画面を確認できます。",
         sp1: "すべて / 動画 / 画像の件数をリアルタイム集計",
-        sp2: "動画ごとに解像度を選択可能（1280x720 / 720x720 など）",
+        sp2: "動画ごとに解像度を選択可能（1920x1080 / 1280x720 / 720x720）",
         sp3: "ワンクリック一括保存（画像 ZIP ＋ 動画直リンク）",
-        sp4: "右のスクリーンショットをクリックして拡大表示"
+        sp4: "右のスクリーンショットをクリックして拡大表示",
+        howTitle: "3ステップで簡単スタート", howSub: "アカウント登録も、怪しい外部サイトへの URL コピペも不要。X を見ながらそのまま保存できます。",
+        step1Title: "公式ストアからインストール", step1Desc: "Microsoft Edge または Chrome ウェブストアから追加するだけ。必要最小限の権限のみで動作します。",
+        step2Title: "普段どおり X を閲覧", step2Desc: "タイムラインやプロフィール、スレッドを開くと、読み込まれた MP4 とオリジナル画像を自動検出します。",
+        step3Title: "単体保存または ZIP で一括出力", step3Desc: "角ボタンで即座に保存、または右パネルで解像度選択や複数画像の ZIP 一括ダウンロードを実行できます。",
+        cmpTitle: "ローカル拡張機能がオンライン保存サイトより優れる理由",
+        cmpSub: "一般的な Web 保存サイトは URL コピペや API 制限、ポップアップ広告が悩みの種です。ClipPacker は外部サーバーを経由せずブラウザ内で完結します。",
+        cmpCol1: "比較項目", cmpCol2: "ClipPacker（ローカル拡張機能）", cmpCol3: "オンライン保存サイト",
+        cmpR1Label: "プライバシー・通信", cmpR1Yes: "100% ブラウザ内処理", cmpR1YesDesc: "外部サーバーへ URL を一切送信しない", cmpR1No: "サーバー経由", cmpR1NoDesc: "URL や IP が外部サーバーに記録される",
+        cmpR2Label: "オリジナル画質", cmpR2Yes: "自動で name=orig 変換", cmpR2YesDesc: "劣化なしのオリジナル解像度を保存", cmpR2NoDesc: "圧縮された medium / large サムネイルになりがち",
+        cmpR3Label: "画像一括 ZIP 保存", cmpR3Yes: "ローカル ZIP 作成内蔵", cmpR3YesDesc: "数十〜数百枚を一気に1ファイルへ", cmpR3No: "1ツイートずつ", cmpR3NoDesc: "毎回 URL をコピー＆ペーストする必要あり",
+        cmpR4Label: "複数解像度 MP4", cmpR4Yes: "重複排除プルダウン", cmpR4YesDesc: "最高ビットレートを自動選択", cmpR4NoDesc: "X のレート制限で頻繁にエラーになる",
+        cmpR5Label: "操作スピード", cmpR5Yes: "ワンクリック角ボタン", cmpR5YesDesc: "x.com から移動せず即保存", cmpR5NoDesc: "コピー・タブ移動・貼り付け・広告閉じの手間",
+        guidesTitle: "注目の技術ガイド・特集記事", guidesSub: "X のメディア配信の仕組み、原画保存のコツ、安全なローカル整理術を解説します。",
+        art1Tag: "画像品質", art1Title: "X の画像圧縮の仕組みと name=orig で原画を保存する方法", art1Desc: "右クリック保存で画質が落ちる理由と pbs.twimg.com のパラメータ構造を解説。",
+        art2Tag: "動画ガイド", art2Title: "X 動画の解像度・ビットレート・MP4 バリアント完全ガイド", art2Desc: "プログレッシブ MP4 と HLS の違いと、用途別の最適解像度の選び方。",
+        art3Tag: "プライバシー", art3Title: "ローカル拡張機能 vs オンライン動画保存サイトの徹底比較", art3Desc: "外部サーバー不要のメリットと、Chrome / Edge 拡張機能の安全な権限確認方法。",
+        art4Tag: "ワークフロー", art4Title: "X のリサーチスレッドやデザイン参考素材を整理する実践術", art4Desc: "ZIP 命名規則や出典メモの残し方など、長く使えるアーカイブ管理のコツ。",
+        readArticle: "記事を読む →",
+        faqTitle: "よくある質問（FAQ）", faqSub: "ClipPacker に関してよく寄せられる質問をまとめました。",
+        q1: "ClipPacker は本当に完全無料・回数無制限ですか？", a1: "はい。HD MP4 検出、name=orig 原画変換、ZIP 一括保存まですべて無料・回数無制限・課金なしでご利用いただけます。",
+        q2: "閲覧履歴や X の Cookie が外部に送信されますか？", a2: "いいえ。外部サーバーは一切なくすべてローカル処理です。タブの検出リストもタブを閉じると自動消去されます。",
+        q3: "一部の動画が再生またはスクロール後に表示されるのはなぜ？", a3: "X は通信量節約のため動画を遅延読み込みします。プレーヤーが初期化された瞬間に ClipPacker が全 MP4 解像度を自動取得します。",
+        q4: "対応しているブラウザを教えてください。", a4: "Microsoft Edge と Google Chrome に公式対応しており、Brave・Vivaldi・Arc などの Chromium 系ブラウザでも動作します。"
       }
     };
 
@@ -719,6 +906,6 @@
       lightbox.classList.remove("open");
     });
   </script>
-  <script src="/i18n.js?v=20261216"></script>
+  <script src="/i18n.js?v=20261216b"></script>
 </body>
 </html>
