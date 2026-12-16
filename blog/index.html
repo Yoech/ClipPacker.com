@@ -31,18 +31,29 @@
         <span>ClipPacker</span>
       </a>
       <nav aria-label="Primary Navigation">
-        <a href="/#features">Features</a>
-        <a href="/guide.html">Guide</a>
-        <a href="/blog/" class="active">Blog</a>
-        <a href="/faq.html">FAQ</a>
-        <a href="/changelog.html">Changelog</a>
-        <a href="/about.html">About</a>
+        <a href="/features.html" data-i18n="navFeatures">Features</a>
+        <a href="/screenshots.html" data-i18n="navScreens">Screenshots</a>
+        <a href="/guide.html" data-i18n="navGuide">Guide</a>
+        <a href="/blog/" class="active" data-i18n="navBlog">Blog</a>
+        <a href="/faq.html" data-i18n="navFaq">FAQ</a>
+        <a href="/changelog.html" data-i18n="navChangelog">Changelog</a>
+        <a href="/about.html" data-i18n="navAbout">About</a>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh">中文</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ar">AR</option>
+          <option value="ru">RU</option>
+          <option value="ja">日本語</option>
+        </select>
       </nav>
     </header>
 
     <main>
       <section class="page-hero">
-        <div class="breadcrumb"><a href="/">Home</a> / Blog &amp; Guides</div>
+        <div class="breadcrumb"><a href="/" data-i18n="crumbHome">Home</a> / Blog &amp; Guides</div>
         <h1>Technical Guides &amp; Media Archiving Articles</h1>
         <p class="lead">Practical deep dives into how X delivers images and videos, why local-first browser extensions protect your privacy, and how to keep archived media organized.</p>
       </section>
@@ -97,8 +108,8 @@
         <h2>Save Original X Media in One Click</h2>
         <p>Put these guides into practice with ClipPacker—100% free and local in Microsoft Edge and Google Chrome.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/bddhpoopemhemmnclgbkjjaeondfncnc" target="_blank" rel="noopener noreferrer">Add to Microsoft Edge</a>
-          <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/pkiepbgbjkfogilhhbjdehcaipmefpkb" target="_blank" rel="noopener noreferrer">Add to Google Chrome</a>
+          <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/bddhpoopemhemmnclgbkjjaeondfncnc" target="_blank" rel="noopener noreferrer" data-i18n="btnEdge">Add to Microsoft Edge</a>
+          <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/pkiepbgbjkfogilhhbjdehcaipmefpkb" target="_blank" rel="noopener noreferrer" data-i18n="btnChrome">Add to Google Chrome</a>
         </div>
       </section>
     </main>
@@ -110,49 +121,51 @@
             <img src="/logo.png" alt="ClipPacker" />
             <span>ClipPacker</span>
           </a>
-          <p style="font-size:13.5px; color:var(--muted); max-width:300px;">100% free, local-first Chrome and Edge extension for saving HD videos and bundling original images on X (Twitter) into a single ZIP archive.</p>
+          <p style="font-size:13.5px; color:var(--muted); max-width:300px;" data-i18n="footerDesc">100% free, local-first Chrome and Edge extension for saving HD videos and bundling original images on X (Twitter) into a single ZIP archive.</p>
         </div>
         <div class="footer-col">
-          <h4>Product</h4>
+          <h4 data-i18n="footerProduct">Product</h4>
           <ul>
-            <li><a href="/#features">Features</a></li>
-            <li><a href="/#screenshots">Screenshots</a></li>
-            <li><a href="/guide.html">User Guide</a></li>
-            <li><a href="/changelog.html">Changelog</a></li>
-            <li><a href="https://microsoftedge.microsoft.com/addons/detail/bddhpoopemhemmnclgbkjjaeondfncnc" target="_blank" rel="noopener noreferrer">Microsoft Edge Store</a></li>
-            <li><a href="https://chromewebstore.google.com/detail/pkiepbgbjkfogilhhbjdehcaipmefpkb" target="_blank" rel="noopener noreferrer">Chrome Web Store</a></li>
+            <li><a href="/features.html" data-i18n="navFeatures">Features</a></li>
+            <li><a href="/screenshots.html" data-i18n="navScreens">Screenshots</a></li>
+            <li><a href="/guide.html" data-i18n="navGuide">User Guide</a></li>
+            <li><a href="/changelog.html" data-i18n="navChangelog">Changelog</a></li>
+            <li><a href="https://microsoftedge.microsoft.com/addons/detail/bddhpoopemhemmnclgbkjjaeondfncnc" target="_blank" rel="noopener noreferrer" data-i18n="footerEdgeStore">Microsoft Edge Store</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/pkiepbgbjkfogilhhbjdehcaipmefpkb" target="_blank" rel="noopener noreferrer" data-i18n="footerChromeStore">Chrome Web Store</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Resources</h4>
+          <h4 data-i18n="footerResources">Resources</h4>
           <ul>
-            <li><a href="/blog/">All Articles</a></li>
-            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/blog/" data-i18n="footerAllArticles">All Articles</a></li>
+            <li><a href="/faq.html" data-i18n="navFaq">FAQ</a></li>
             <li><a href="/blog/how-to-download-original-images-from-x.html">Original Images Guide</a></li>
             <li><a href="/blog/x-video-resolution-and-mp4-guide.html">Video MP4 Guide</a></li>
             <li><a href="/blog/browser-extension-vs-online-downloader-privacy.html">Extension vs. Web Tools</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Company &amp; Legal</h4>
+          <h4 data-i18n="footerCompany">Company &amp; Legal</h4>
           <ul>
-            <li><a href="/about.html">About ClipPacker</a></li>
-            <li><a href="/contact.html">Contact &amp; Support</a></li>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms of Use</a></li>
-            <li><a href="/privacy.html#disclaimer">Disclaimer</a></li>
+            <li><a href="/about.html" data-i18n="footerAbout">About ClipPacker</a></li>
+            <li><a href="/contact.html" data-i18n="footerContact">Contact &amp; Support</a></li>
+            <li><a href="/privacy.html" data-i18n="navPrivacy">Privacy Policy</a></li>
+            <li><a href="/terms.html" data-i18n="navTerms">Terms of Use</a></li>
+            <li><a href="/disclaimer.html" data-i18n="navDisclaimer">Disclaimer</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 ClipPacker. Independent third-party tool, not affiliated with X Corp.</span>
+        <span data-i18n="footerCopy">© 2026 ClipPacker. Independent third-party tool, not affiliated with X Corp.</span>
         <div style="display:flex;gap:16px;flex-wrap:wrap;">
-          <a href="/privacy.html">Privacy Policy</a>
-          <a href="/terms.html">Terms of Use</a>
-          <a href="/contact.html">Contact</a>
+          <a href="/privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+          <a href="/terms.html" data-i18n="navTerms">Terms of Use</a>
+          <a href="/disclaimer.html" data-i18n="navDisclaimer">Disclaimer</a>
+          <a href="/contact.html" data-i18n="navContact">Contact</a>
         </div>
       </div>
     </footer>
   </div>
+  <script src="/i18n.js"></script>
 </body>
 </html>
