@@ -21,7 +21,7 @@
   <meta property="og:title" content="Local Browser Extension vs. Online Video Downloaders: Privacy & Speed Compared" />
   <meta property="og:description" content="Why local-first extensions avoid server logging, rate limits, and pop-up redirects—plus how to audit extension permissions safely." />
   <meta property="og:image" content="https://clippacker.com/og-cover.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261216" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,6 +54,7 @@
         <span>ClipPacker</span>
       </a>
       <nav aria-label="Primary Navigation">
+        <a href="/" data-i18n="crumbHome">Home</a>
         <a href="/features.html" data-i18n="navFeatures">Features</a>
         <a href="/screenshots.html" data-i18n="navScreens">Screenshots</a>
         <a href="/guide.html" data-i18n="navGuide">Guide</a>
@@ -77,8 +78,8 @@
     <main>
       <section class="page-hero">
         <div class="breadcrumb"><a href="/" data-i18n="crumbHome">Home</a> / <a href="/blog/" data-i18n="navBlog">Blog</a> / Privacy &amp; Architecture</div>
-        <h1>Local Browser Extension vs. Online Video Downloaders: Privacy, Speed, and Reliability Compared</h1>
-        <p class="lead">When you want to save a video or image set from X, you generally have two choices: paste the tweet URL into an online downloader website, or use a local browser extension. Here is how the two architectures differ under the hood.</p>
+        <h1 data-i18n="pageTitle">Local Browser Extension vs. Online Video Downloaders: Privacy, Speed, and Reliability Compared</h1>
+        <p class="lead" data-i18n="pageLead">When you want to save a video or image set from X, you generally have two choices: paste the tweet URL into an online downloader website, or use a local browser extension. Here is how the two architectures differ under the hood.</p>
         <div class="meta-row">
           <span>Published: December 15, 2026</span>
           <span>Category: Privacy &amp; Security</span>
@@ -223,6 +224,9 @@
       </div>
     </footer>
   </div>
-  <script src="/i18n.js"></script>
+  <script>
+    window.PAGE_I18N = {"es":{"pageLead":"Comparativa técnica entre extensiones locales y sitios de descarga en línea, más una guía para auditar permisos.","pageTitle":"Extensión local vs. descargadores web: privacidad, velocidad y fiabilidad comparadas"},"fr":{"pageLead":"Pourquoi les extensions locales évitent les limites d\u0027API et le pistage serveur, et comment vérifier leurs permissions.","pageTitle":"Extension locale vs téléchargeurs en ligne : confidentialité, vitesse et fiabilité"},"de":{"pageLead":"Warum lokale Erweiterungen stabiler und privater sind als Web-Downloader – plus Checkliste zum Prüfen von Berechtigungen.","pageTitle":"Lokale Browser-Erweiterung vs. Online-Downloader: Datenschutz, Tempo \u0026 Zuverlässigkeit"},"en":{"pageLead":"When you want to save a video or image set from X, you generally have two choices: paste the tweet URL into an online downloader website, or use a local browser extension. Here is how the two architectures differ under the hood.","pageTitle":"Local Browser Extension vs. Online Video Downloaders: Privacy, Speed, and Reliability Compared"},"ru":{"pageLead":"Почему локальные расширения надёжнее веб-сервисов и как самостоятельно проверять разрешения расширений.","pageTitle":"Локальное расширение против онлайн-загрузчиков: сравнение приватности, скорости и надёжности"},"ja":{"pageLead":"外部サーバーを経由しないローカル拡張機能の利点と、Chrome / Edge 拡張機能の権限を安全に確認する方法を解説します。","pageTitle":"ローカルブラウザ拡張機能 vs オンライン動画保存サイト：プライバシー・速度・安定性を徹底比較"},"zh":{"pageLead":"复制推文链接到在线下载站，与使用本地扩展直接嗅探保存，底层架构有什么区别？本文从隐私、限流、广告风险与权限审计四个维度客观对比。","pageTitle":"本地浏览器扩展 vs 在线视频下载网站：隐私安全、速度与稳定性深度对比"},"ar":{"pageLead":"مقارنة تقنية موضوعية بين الإضافات المحلية ومواقع تنزيل الفيديو، مع خطوات فحص أذونات المتصفح بأمان.","pageTitle":"الإضافة المحلية مقابل مواقع التنزيل عبر الإنترنت: مقارنة الخصوصية والسرعة والموثوقية"}};
+  </script>
+  <script src="/i18n.js?v=20261216"></script>
 </body>
 </html>

@@ -21,7 +21,7 @@
   <meta property="og:title" content="How X Image Compression Works & How to Save Original name=orig Quality" />
   <meta property="og:description" content="A technical breakdown of pbs.twimg.com URL parameters, WebP vs. JPG/PNG delivery, and saving lossless original photos from X." />
   <meta property="og:image" content="https://clippacker.com/og-cover.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261216" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,6 +54,7 @@
         <span>ClipPacker</span>
       </a>
       <nav aria-label="Primary Navigation">
+        <a href="/" data-i18n="crumbHome">Home</a>
         <a href="/features.html" data-i18n="navFeatures">Features</a>
         <a href="/screenshots.html" data-i18n="navScreens">Screenshots</a>
         <a href="/guide.html" data-i18n="navGuide">Guide</a>
@@ -77,8 +78,8 @@
     <main>
       <section class="page-hero">
         <div class="breadcrumb"><a href="/" data-i18n="crumbHome">Home</a> / <a href="/blog/" data-i18n="navBlog">Blog</a> / Original X Images Guide</div>
-        <h1>How X Image Compression Works &amp; How to Always Save Original <code>name=orig</code> Quality</h1>
-        <p class="lead">If you right-click a crisp 4K illustration or photograph on X and choose "Save Image As," you almost never get the original file. Here is how X's image CDN works under the hood—and how to reliably save full-resolution originals.</p>
+        <h1 data-i18n="pageTitle">How X Image Compression Works &amp; How to Always Save Original <code>name=orig</code> Quality</h1>
+        <p class="lead" data-i18n="pageLead">If you right-click a crisp 4K illustration or photograph on X and choose "Save Image As," you almost never get the original file. Here is how X's image CDN works under the hood—and how to reliably save full-resolution originals.</p>
         <div class="meta-row">
           <span>Published: December 15, 2026</span>
           <span>Category: Image Quality</span>
@@ -242,6 +243,9 @@
       </div>
     </footer>
   </div>
-  <script src="/i18n.js"></script>
+  <script>
+    window.PAGE_I18N = {"es":{"pageLead":"Descubre por qué hacer clic derecho en X guarda miniaturas comprimidas y cómo obtener siempre el archivo original sin pérdida.","pageTitle":"Cómo funciona la compresión de imágenes en X y cómo guardar calidad original name=orig"},"fr":{"pageLead":"Comprenez les paramètres pbs.twimg.com et comment conserver systématiquement la résolution d\u0027origine de vos photos X.","pageTitle":"Comment fonctionne la compression d\u0027images sur X et sauvegarder en qualité originale name=orig"},"de":{"pageLead":"Warum Rechtsklick-Speichern auf X komprimierte Vorschauen liefert und wie pbs.twimg.com Originaldateien ausliefert.","pageTitle":"Wie X-Bildkompression funktioniert \u0026 wie du immer Originalqualität (name=orig) speicherst"},"en":{"pageLead":"If you right-click a crisp 4K illustration or photograph on X and choose \u0027Save Image As,\u0027 you almost never get the original file. Here is how X\u0027s image CDN works under the hood—and how to reliably save full-resolution originals.","pageTitle":"How X Image Compression Works \u0026 How to Always Save Original name=orig Quality"},"ru":{"pageLead":"Разбираем параметры pbs.twimg.com, почему «Сохранить картинку как» даёт сжатые копии, и как архивировать оригиналы.","pageTitle":"Как работает сжатие изображений на X и как всегда сохранять оригинал name=orig"},"ja":{"pageLead":"右クリック保存で画質が落ちる理由と pbs.twimg.com のパラメータ構造、複数枚を ZIP で一括保存するコツを解説します。","pageTitle":"X（Twitter）の画像圧縮の仕組みと name=orig でオリジナル画質を保存する方法"},"zh":{"pageLead":"在 X 上右键「图片另存为」几乎永远拿不到原图。本文带你拆解 pbs.twimg.com 的图片参数机制，并分享批量打包无损原图的最佳实践。","pageTitle":"解析 X 图片压缩机制：为什么右键另存为会变糊，以及如何始终保存 name=orig 无损原图"},"ar":{"pageLead":"تعرف على معلمات pbs.twimg.com ولماذا يحفظ النقر بالزر الأيمن صوراً مضغوطة، وكيف تحفظ الصور الأصلية بالكامل.","pageTitle":"كيف يعمل ضغط الصور في X وكيفية حفظ الدقة الأصلية name=orig دائماً"}};
+  </script>
+  <script src="/i18n.js?v=20261216"></script>
 </body>
 </html>

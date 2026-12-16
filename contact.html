@@ -21,7 +21,7 @@
   <meta property="og:title" content="Contact & Support — ClipPacker" />
   <meta property="og:description" content="Report bugs, suggest features, or contact the ClipPacker team." />
   <meta property="og:image" content="https://clippacker.com/og-cover.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261216" />
 </head>
 <body>
   <div class="container">
@@ -31,6 +31,7 @@
         <span>ClipPacker</span>
       </a>
       <nav aria-label="Primary Navigation">
+        <a href="/" data-i18n="crumbHome">Home</a>
         <a href="/features.html" data-i18n="navFeatures">Features</a>
         <a href="/screenshots.html" data-i18n="navScreens">Screenshots</a>
         <a href="/guide.html" data-i18n="navGuide">Guide</a>
@@ -54,8 +55,8 @@
     <main>
       <section class="page-hero">
         <div class="breadcrumb"><a href="/" data-i18n="crumbHome">Home</a> / Contact &amp; Support</div>
-        <h1>Contact &amp; Support</h1>
-        <p class="lead">Have a bug report, feature suggestion, translation improvement, or privacy question? We read every message and appreciate detailed feedback.</p>
+        <h1 data-i18n="pageTitle">Contact &amp; Support</h1>
+        <p class="lead" data-i18n="pageLead">Have a bug report, feature suggestion, translation improvement, or privacy question? We read every message and appreciate detailed feedback.</p>
       </section>
 
       <div class="prose">
@@ -144,6 +145,9 @@
       </div>
     </footer>
   </div>
-  <script src="/i18n.js"></script>
+  <script>
+    window.PAGE_I18N = {"es":{"pageLead":"¿Tienes un reporte de error, sugerencia de función o consulta de privacidad? Leemos cada mensaje.","pageTitle":"Contacto y soporte"},"fr":{"pageLead":"Un bug à signaler, une suggestion ou une question sur la confidentialité ? Nous lisons chaque message.","pageTitle":"Contact et support"},"de":{"pageLead":"Fehler melden, Funktionen vorschlagen oder Datenschutzfragen klären? Wir lesen jede Nachricht.","pageTitle":"Kontakt \u0026 Support"},"en":{"pageLead":"Have a bug report, feature suggestion, translation improvement, or privacy question? We read every message and appreciate detailed feedback.","pageTitle":"Contact \u0026 Support"},"ru":{"pageLead":"Нашли ошибку, есть предложение по функциям или вопрос о приватности? Мы читаем каждое обращение.","pageTitle":"Контакты и поддержка"},"ja":{"pageLead":"不具合のご報告、機能リクエスト、翻訳改善、プライバシーや著作権に関するお問い合わせはこちらからご連絡ください。","pageTitle":"お問い合わせ・サポート"},"zh":{"pageLead":"如果你遇到 Bug、有功能建议、翻译优化或隐私/版权相关咨询，欢迎随时联系我们，我们会认真阅读每一封邮件。","pageTitle":"联系与技术支持"},"ar":{"pageLead":"هل لديك بلاغ عن خطأ أو اقتراح ميزة أو استفسار حول الخصوصية؟ نقرأ كل رسالة بعناية.","pageTitle":"التواصل والدعم"}};
+  </script>
+  <script src="/i18n.js?v=20261216"></script>
 </body>
 </html>

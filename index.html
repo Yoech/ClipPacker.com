@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="ClipPacker — Free HD Video & ZIP Image Downloader for X" />
   <meta name="twitter:description" content="100% Free & Unlimited Chrome/Edge extension. Save HD videos & bundle original images on x.com into 1 ZIP in one click." />
   <meta name="twitter:image" content="https://clippacker.com/og-cover.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261216" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -131,6 +131,19 @@
     .badge-no { color: #f87171; font-weight: 600; }
 
     .sec-footer-link { text-align: center; margin-top: -28px; margin-bottom: 56px; font-size: 14.5px; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 92vh; max-width: 92vw; border-radius: 12px; border: 1px solid var(--border); }
   </style>
 </head>
 <body>
@@ -141,6 +154,7 @@
         <span>ClipPacker</span>
       </a>
       <nav aria-label="Primary Navigation">
+        <a href="/" class="active" data-i18n="crumbHome">Home</a>
         <a href="/features.html" data-i18n="navFeatures">Features</a>
         <a href="/screenshots.html" data-i18n="navScreens">Screenshots</a>
         <a href="/guide.html" data-i18n="navGuide">Guide</a>
@@ -705,6 +719,6 @@
       lightbox.classList.remove("open");
     });
   </script>
-  <script src="/i18n.js"></script>
+  <script src="/i18n.js?v=20261216"></script>
 </body>
 </html>

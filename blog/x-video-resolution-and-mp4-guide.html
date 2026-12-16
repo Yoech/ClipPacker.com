@@ -21,7 +21,7 @@
   <meta property="og:title" content="Understanding X Video Resolutions, Bitrates, and MP4 Variants" />
   <meta property="og:description" content="A practical breakdown of HLS vs. progressive MP4 on X, bitrate tiers, aspect ratios, and choosing the right resolution." />
   <meta property="og:image" content="https://clippacker.com/og-cover.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261216" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,6 +54,7 @@
         <span>ClipPacker</span>
       </a>
       <nav aria-label="Primary Navigation">
+        <a href="/" data-i18n="crumbHome">Home</a>
         <a href="/features.html" data-i18n="navFeatures">Features</a>
         <a href="/screenshots.html" data-i18n="navScreens">Screenshots</a>
         <a href="/guide.html" data-i18n="navGuide">Guide</a>
@@ -77,8 +78,8 @@
     <main>
       <section class="page-hero">
         <div class="breadcrumb"><a href="/" data-i18n="crumbHome">Home</a> / <a href="/blog/" data-i18n="navBlog">Blog</a> / X Video MP4 Guide</div>
-        <h1>Understanding X Video Resolutions, Bitrates, and MP4 Variants: How to Pick the Best Quality</h1>
-        <p class="lead">Have you ever downloaded a video from X only to discover it looks blocky and pixelated compared to how it looked in the player? Understanding how X transcodes and serves video variants explains why—and how to avoid low-bitrate traps.</p>
+        <h1 data-i18n="pageTitle">Understanding X Video Resolutions, Bitrates, and MP4 Variants: How to Pick the Best Quality</h1>
+        <p class="lead" data-i18n="pageLead">Have you ever downloaded a video from X only to discover it looks blocky and pixelated compared to how it looked in the player? Understanding how X transcodes and serves video variants explains why—and how to avoid low-bitrate traps.</p>
         <div class="meta-row">
           <span>Published: December 15, 2026</span>
           <span>Category: Video Guide</span>
@@ -225,6 +226,9 @@
       </div>
     </footer>
   </div>
-  <script src="/i18n.js"></script>
+  <script>
+    window.PAGE_I18N = {"es":{"pageLead":"Cómo X transcodifica los videos en varios niveles MP4 y HLS, y cómo elegir siempre la mejor calidad disponible.","pageTitle":"Resoluciones, tasas de bits y variantes MP4 en X: cómo elegir la mejor calidad"},"fr":{"pageLead":"Comprendre le transcodage vidéo sur X entre HLS et MP4 progressif pour télécharger la qualité optimale.","pageTitle":"Résolutions vidéo X, débits et variantes MP4 : comment choisir la meilleure qualité"},"de":{"pageLead":"Wie X Videos in mehrere MP4-Stufen und HLS-Streams umwandelt und wie du immer den besten Stream speicherst.","pageTitle":"X-Videoauflösungen, Bitraten \u0026 MP4-Varianten verstehen: So wählst du die beste Qualität"},"en":{"pageLead":"Have you ever downloaded a video from X only to discover it looks blocky and pixelated compared to how it looked in the player? Understanding how X transcodes and serves video variants explains why—and how to avoid low-bitrate traps.","pageTitle":"Understanding X Video Resolutions, Bitrates, and MP4 Variants: How to Pick the Best Quality"},"ru":{"pageLead":"Как X перекодирует видео в HLS и MP4 разных битрейтов и как всегда скачивать максимально чёткую версию.","pageTitle":"Разрешения, битрейт и варианты MP4 в видео на X: как выбрать лучшее качество"},"ja":{"pageLead":"video.twimg.com の HLS 配信とプログレッシブ MP4 の違い、画質を落とさず保存するためのポイントを解説します。","pageTitle":"X 動画の解像度・ビットレート・MP4 バリアントを理解して最適画質を選ぶガイド"},"zh":{"pageLead":"为什么从 X 下载的视频有时比网页播放更糊？本文拆解 video.twimg.com 的 HLS 流与多码率 MP4 分级逻辑，教你选出最优清晰度。","pageTitle":"读懂 X 视频分辨率、码率与 MP4 变体：如何避免下到模糊版本并选出最佳画质"},"ar":{"pageLead":"شرح عملي لكيفية ترميز الفيديوهات على video.twimg.com وكيفية اختيار أعلى دقة MP4 مناسبة للأرشفة.","pageTitle":"فهم دقات فيديو X ومعدل البت وملفات MP4: كيف تختار أفضل جودة"}};
+  </script>
+  <script src="/i18n.js?v=20261216"></script>
 </body>
 </html>
