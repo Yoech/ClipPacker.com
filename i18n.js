@@ -346,6 +346,24 @@
       }
     });
 
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (!el.dataset.origHtml) {
+        el.dataset.origHtml = el.innerHTML;
+      }
+      if (currentLang === "en" && !(window.PAGE_I18N && window.PAGE_I18N.en && window.PAGE_I18N.en[key])) {
+        el.innerHTML = el.dataset.origHtml;
+      } else if (merged[key] !== undefined) {
+        el.innerHTML = merged[key];
+      }
+      el.querySelectorAll("[data-i18n]").forEach((child) => {
+        const ck = child.getAttribute("data-i18n");
+        if (merged[ck] !== undefined) {
+          child.textContent = merged[ck];
+        }
+      });
+    });
+
     if (typeof window.onClipPackerLangChange === "function") {
       window.onClipPackerLangChange(currentLang, merged, COMMON_DICT);
     }
